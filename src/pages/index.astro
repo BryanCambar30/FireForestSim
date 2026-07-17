@@ -1,0 +1,138 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Inicio" active="inicio">
+  <main class="flex-1">
+    <!-- Hero Section -->
+    <section class="relative w-full py-20 px-margin-page hero-pattern overflow-hidden">
+      <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center relative z-10">
+        <div class="flex flex-col gap-8">
+          <div class="flex flex-col gap-4">
+            <span class="text-primary font-mono-label tracking-widest bg-primary-fixed px-3 py-1 self-start rounded">
+              INSTITUCIONAL &amp; EDUCATIVO
+            </span>
+            <h1 class="text-display-lg font-display-lg text-on-surface">
+              Visualiza el impacto de la <span class="text-primary">prevención</span> forestal.
+            </h1>
+            <p class="text-body-lg font-body-lg text-on-surface-variant max-w-lg">
+              FireForestSim es un entorno de simulación avanzado diseñado para comprender el comportamiento de
+              los incendios y fomentar la educación preventiva en comunidades de alto riesgo.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-4">
+            <a
+              href="/simulador"
+              class="flex items-center gap-2 bg-primary text-on-primary px-8 py-4 rounded-lg font-bold text-headline-sm hover:bg-primary-container transition-all shadow-lg active:scale-95"
+            >
+              <span class="material-symbols-outlined">play_arrow</span>
+              INICIAR SIMULACIÓN
+            </a>
+            <a
+              href="/acerca"
+              class="flex items-center gap-2 border-2 border-outline text-on-surface-variant px-8 py-4 rounded-lg font-bold text-headline-sm hover:bg-surface-container-high transition-all active:scale-95"
+            >
+              LEER MÁS
+            </a>
+            <a href="/ayuda" class="flex items-center gap-2 text-primary hover:underline font-bold px-4 py-4 transition-all">
+              <span class="material-symbols-outlined">help</span>
+              AYUDA
+            </a>
+          </div>
+        </div>
+        <div class="relative">
+          <div class="grid grid-cols-2 gap-4">
+            <div class="col-span-2 rounded-xl overflow-hidden shadow-2xl border-4 border-white transform rotate-1">
+              <img
+                class="w-full h-80 object-cover"
+                alt="Bosque de pinos denso al atardecer con una capa digital de simulación superpuesta"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuA93kN6jZ40Anffj1t8M1D-Ki2zBe0XEPuWNnMiGmMyFo-_hVEFOR2SYt6UC_EClOAF9oZuM87jI9dF34zBE3cY_yZPPPN5EbfcU8_ilmEi9OLX_bCFqxQzEfMbondxe7GWEZHGoMLDJE2wTN7iKalWLfyyPDkzW5iPujVx3B_c0jQ8qrsPoaZcwAfLbuKm3RB3kj5wkLe-mcvQ79Fc7UYQVNIk0c3Wx2AsTuZ97KfbKJ-94P2msZ34dQPrM4GUMvl63pylJ0Wz0w"
+              />
+            </div>
+            <div class="rounded-xl overflow-hidden shadow-xl border-4 border-white -mt-4 transform -rotate-2">
+              <img
+                class="w-full h-48 object-cover"
+                alt="Panel de control mostrando análisis de riesgo de incendio en un mapa de calor"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDrFx5bfqyqxTVOXEFP9Hw3Z-01kkGRlRNefVuzcnxuoPFVgOpm8JGCEJKW9CSREvZElYV4liQPqfgyBVCaJDaw5MmORDcmj7uKk8Wl2oqnWH6dKABHVmsiwFk6320iTDEylO-fsyD8e9C87T8cNxQ1URgO34IR6bo0BIVtlw5IiPUW1bqHpHD7PJUGXPzutlpCans4jk4PT_UPC27aCxxCHqlfPAnBUSjJEOUVeTWa-s1iiIb6_RP1PDKPAYVaTavRZ4fZilSqFg"
+              />
+            </div>
+            <div class="rounded-xl overflow-hidden shadow-xl border-4 border-white -mt-4 transform rotate-2">
+              <img
+                class="w-full h-48 object-cover"
+                alt="Ilustración minimalista de un bosque estilizado con una llama de fuego"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKP1ZFjyXlmZziBXK53rmnMgEzhgFmHm3OETQVogzOWqOcVWS8OYPlTLM7HAleqLsw8cMscPfTeUQOW_j6BPi9Y-lMJxuEoHbrO1_tWbVi8xkSa5pU75k6Vter1plnX8d7l7Zn1sLPrVHgDDU2MPLks7WTBo0umJdNnrWKVqq96krZOY17fpw_4e_SrPvXK2L4y18ptf2s9FdNB7nDgjGkY3zny0PGXx3wm0UAxN3nF0t7d-VIb3P4jn1jZ1Ur5y-pTFPlC6jRrQ"
+              />
+            </div>
+          </div>
+          <div class="absolute -bottom-6 -right-6 w-32 h-32 bg-primary/10 rounded-full blur-3xl"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Intro Content Grid -->
+    <section class="py-24 bg-white px-margin-page">
+      <div class="max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+          <h2 class="text-headline-lg font-headline-lg text-on-surface mb-4">Sobre el Proyecto</h2>
+          <div class="w-24 h-1 bg-primary mx-auto rounded-full"></div>
+        </div>
+        <div class="grid md:grid-cols-3 gap-8">
+          <div class="p-8 bg-surface-container-low rounded-xl border border-outline-variant hover:border-primary transition-colors group">
+            <div class="w-12 h-12 bg-primary-fixed rounded-lg flex items-center justify-center text-primary mb-6 group-hover:scale-110 transition-transform">
+              <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">science</span>
+            </div>
+            <h3 class="text-headline-sm font-headline-sm text-on-surface mb-3">Modelado Científico</h3>
+            <p class="text-body-md font-body-md text-on-surface-variant">
+              Utilizamos algoritmos de propagación estocástica para modelar cómo el viento, la humedad y el
+              tipo de vegetación afectan el avance del fuego.
+            </p>
+          </div>
+          <div class="p-8 bg-surface-container-low rounded-xl border border-outline-variant hover:border-primary transition-colors group">
+            <div class="w-12 h-12 bg-primary-fixed rounded-lg flex items-center justify-center text-primary mb-6 group-hover:scale-110 transition-transform">
+              <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">school</span>
+            </div>
+            <h3 class="text-headline-sm font-headline-sm text-on-surface mb-3">Enfoque Educativo</h3>
+            <p class="text-body-md font-body-md text-on-surface-variant">
+              Diseñado para instituciones educativas, permitiendo a los estudiantes experimentar con
+              variables críticas de seguridad forestal de forma segura.
+            </p>
+          </div>
+          <div class="p-8 bg-surface-container-low rounded-xl border border-outline-variant hover:border-primary transition-colors group">
+            <div class="w-12 h-12 bg-primary-fixed rounded-lg flex items-center justify-center text-primary mb-6 group-hover:scale-110 transition-transform">
+              <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">health_and_safety</span>
+            </div>
+            <h3 class="text-headline-sm font-headline-sm text-on-surface mb-3">Impacto en Prevención</h3>
+            <p class="text-body-md font-body-md text-on-surface-variant">
+              Ayudamos a visualizar por qué las brechas de cortafuegos y la limpieza de maleza son vitales
+              para proteger nuestras comunidades.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 px-margin-page bg-on-surface text-on-primary">
+      <div class="max-w-4xl mx-auto text-center flex flex-col items-center gap-8">
+        <h2 class="text-headline-lg font-headline-lg">¿Listo para desplegar tu primera simulación?</h2>
+        <p class="text-body-lg text-surface-variant">
+          Únete a instituciones educativas que utilizan FireForestSim para mejorar sus protocolos de prevención.
+        </p>
+        <div class="flex gap-4">
+          <a
+            href="/simulador"
+            class="bg-primary text-on-primary px-10 py-4 rounded-lg font-bold text-headline-sm hover:bg-primary-container transition-all active:scale-95"
+          >
+            Empezar Ahora
+          </a>
+          <a
+            href="/ayuda"
+            class="border border-outline-variant px-10 py-4 rounded-lg font-bold text-headline-sm hover:bg-white/10 transition-all active:scale-95"
+          >
+            Ver Documentación
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>

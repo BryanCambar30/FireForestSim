@@ -1,0 +1,43 @@
+---
+export interface Props {
+  active?: 'inicio' | 'simulador' | 'acerca' | 'ayuda';
+}
+
+const { active = 'inicio' } = Astro.props;
+
+const links = [
+  { key: 'inicio', href: '/', label: 'Inicio' },
+  { key: 'simulador', href: '/simulador', label: 'Simulador' },
+  { key: 'acerca', href: '/acerca', label: 'Acerca de' },
+  { key: 'ayuda', href: '/ayuda', label: 'Ayuda' },
+];
+---
+
+<nav class="bg-primary flex justify-between items-center w-full px-margin-page py-4 max-w-full sticky top-0 border-b border-outline-variant shadow-sm z-50">
+  <a href="/" class="flex items-center gap-3">
+    <div class="w-9 h-9 bg-on-primary rounded-lg flex items-center justify-center">
+      <span class="material-symbols-outlined text-primary text-[24px]" style="font-variation-settings: 'FILL' 1;">forest</span>
+    </div>
+    <span class="text-headline-md font-headline-md font-bold text-on-primary">FireForestSim</span>
+  </a>
+  <div class="hidden md:flex items-center gap-8">
+    {links.map((link) => (
+      <a
+        href={link.href}
+        class={`text-label-md font-label-md transition-colors pb-1 ${
+          active === link.key
+            ? 'text-on-primary font-bold border-b-2 border-on-primary'
+            : 'text-on-primary/80 hover:text-on-primary'
+        }`}
+      >
+        {link.label}
+      </a>
+    ))}
+  </div>
+  <a
+    href="/simulador"
+    class="bg-on-primary text-primary px-6 py-2 rounded-lg font-bold hover:bg-primary-fixed transition-all active:scale-95 duration-150 text-label-md"
+  >
+    Iniciar
+  </a>
+</nav>

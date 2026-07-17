@@ -1,0 +1,215 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Simulador" active="simulador" bodyClass="!min-h-screen">
+  <div class="flex flex-1 overflow-hidden">
+    <!-- SideNavBar / Simulation Controls -->
+    <aside class="hidden lg:flex flex-col h-[calc(100vh-72px)] w-80 bg-surface-container-low border-r border-outline-variant p-panel-padding sticky top-[72px] overflow-y-auto">
+      <div class="mb-8">
+        <h2 class="text-headline-sm font-headline-sm font-black text-primary">Simulation Controls</h2>
+        <p class="text-body-sm font-body-sm text-on-surface-variant">V1.2 Institutional</p>
+      </div>
+
+      <div class="space-y-6 flex-1">
+        <!-- Entorno -->
+        <div class="space-y-4">
+          <h3 class="text-label-md font-label-md uppercase tracking-wider text-outline">Entorno</h3>
+
+          <div class="space-y-2">
+            <div class="flex justify-between">
+              <label class="text-body-sm font-body-sm" for="humidity">Humedad (%)</label>
+              <span id="humidity-value" class="text-mono-label font-mono-label text-primary">45%</span>
+            </div>
+            <input
+              id="humidity"
+              type="range"
+              min="0"
+              max="100"
+              value="45"
+              class="w-full h-1 bg-surface-container-highest rounded-lg appearance-none cursor-pointer accent-primary"
+            />
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex justify-between">
+              <label class="text-body-sm font-body-sm" for="temperature">Temperatura (°C)</label>
+              <span id="temperature-value" class="text-mono-label font-mono-label text-primary">28°</span>
+            </div>
+            <input
+              id="temperature"
+              type="range"
+              min="-10"
+              max="50"
+              value="28"
+              class="w-full h-1 bg-surface-container-highest rounded-lg appearance-none cursor-pointer accent-primary"
+            />
+          </div>
+
+          <div class="space-y-2">
+            <label class="text-body-sm font-body-sm" for="wind-speed">Velocidad del viento (km/h)</label>
+            <input
+              id="wind-speed"
+              type="number"
+              min="0"
+              max="120"
+              value="15"
+              class="w-full bg-surface-container-lowest border border-outline rounded-lg px-3 py-2 text-body-sm focus:ring-2 focus:ring-primary focus:border-transparent outline-none"
+            />
+          </div>
+
+          <div class="space-y-2">
+            <label class="text-body-sm font-body-sm" for="wind-direction">Dirección del viento</label>
+            <select
+              id="wind-direction"
+              class="w-full bg-surface-container-lowest border border-outline rounded-lg px-3 py-2 text-body-sm focus:ring-2 focus:ring-primary focus:border-transparent outline-none"
+            >
+              <option value="N">Norte (N)</option>
+              <option value="NE" selected>Noreste (NE)</option>
+              <option value="E">Este (E)</option>
+              <option value="SE">Sureste (SE)</option>
+              <option value="S">Sur (S)</option>
+              <option value="SO">Suroeste (SO)</option>
+              <option value="O">Oeste (O)</option>
+              <option value="NO">Noroeste (NO)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Vegetación -->
+        <div class="space-y-4">
+          <h3 class="text-label-md font-label-md uppercase tracking-wider text-outline">Vegetación a pintar</h3>
+          <div id="veg-buttons" class="grid grid-cols-2 gap-2">
+            <button data-veg="seca" class="veg-btn p-2 border border-outline rounded-lg text-body-sm hover:bg-secondary-container transition-colors flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-yellow-600"></span> Seca
+            </button>
+            <button data-veg="viva" class="veg-btn p-2 border border-outline rounded-lg text-body-sm hover:bg-secondary-container transition-colors flex items-center gap-2 bg-secondary-container font-bold">
+              <span class="w-3 h-3 rounded-full bg-green-600"></span> Viva
+            </button>
+            <button data-veg="muerta" class="veg-btn p-2 border border-outline rounded-lg text-body-sm hover:bg-secondary-container transition-colors flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-stone-600"></span> Muerta
+            </button>
+            <button data-veg="humeda" class="veg-btn p-2 border border-outline rounded-lg text-body-sm hover:bg-secondary-container transition-colors flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-green-900"></span> Húmeda
+            </button>
+          </div>
+          <p class="text-label-md text-on-surface-variant">Selecciona un tipo y usa la herramienta "Plantar" sobre la cuadrícula.</p>
+        </div>
+
+        <!-- Configuración -->
+        <div class="space-y-4">
+          <h3 class="text-label-md font-label-md uppercase tracking-wider text-outline">Configuración</h3>
+          <div class="flex items-center justify-between p-2 bg-surface-container-high rounded-lg">
+            <span class="text-body-sm">Velocidad</span>
+            <div id="speed-buttons" class="flex gap-2">
+              <button data-speed="1" class="speed-btn w-8 h-8 rounded text-xs font-bold border border-outline-variant bg-surface-container-lowest">1x</button>
+              <button data-speed="2" class="speed-btn w-8 h-8 rounded text-xs font-bold bg-primary text-on-primary">2x</button>
+              <button data-speed="3" class="speed-btn w-8 h-8 rounded text-xs font-bold border border-outline-variant bg-surface-container-lowest">3x</button>
+              <button data-speed="4" class="speed-btn w-8 h-8 rounded text-xs font-bold border border-outline-variant bg-surface-container-lowest">4x</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-4 border-t border-outline-variant">
+        <button id="btn-deploy" class="w-full bg-primary text-on-primary font-bold py-3 rounded-lg flex items-center justify-center gap-2 hover:shadow-lg transition-all active:scale-95 mb-3">
+          <span class="material-symbols-outlined">play_arrow</span>
+          <span id="btn-deploy-label">Deploy Simulation</span>
+        </button>
+        <div class="flex gap-2">
+          <button id="btn-reset" class="flex-1 border border-outline text-on-surface-variant font-bold py-2 rounded-lg hover:bg-surface-container-high transition-colors text-body-sm">
+            REINICIAR
+          </button>
+          <button id="btn-pause" class="flex-1 border border-outline text-on-surface-variant font-bold py-2 rounded-lg hover:bg-surface-container-high transition-colors text-body-sm">
+            PAUSAR
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Mobile controls notice -->
+    <div class="lg:hidden fixed bottom-4 left-4 right-4 z-40 bg-surface-container-lowest border border-outline-variant rounded-xl p-3 text-body-sm text-on-surface-variant shadow-lg">
+      Gira tu dispositivo o usa una pantalla más ancha para ver el panel completo de controles.
+    </div>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 flex flex-col p-8 bg-background overflow-hidden">
+      <div class="flex-1 flex flex-col items-center justify-center gap-6">
+        <!-- Simulation Canvas Wrapper -->
+        <div class="relative w-full max-w-4xl aspect-square bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm overflow-hidden flex flex-col">
+          <!-- Toolbar for Canvas -->
+          <div class="flex justify-between items-center px-4 py-2 bg-surface-container-low border-b border-outline-variant">
+            <div id="mode-buttons" class="flex gap-4">
+              <button data-mode="plant" class="mode-btn flex items-center gap-1 text-label-md font-label-md text-on-surface-variant hover:text-primary transition-colors">
+                <span class="material-symbols-outlined text-[18px]">brush</span>
+                Plantar
+              </button>
+              <button data-mode="ignite" class="mode-btn flex items-center gap-1 text-label-md font-label-md text-primary font-bold">
+                <span class="material-symbols-outlined text-[18px]">local_fire_department</span>
+                Ignición
+              </button>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-secondary text-[20px]">eco</span>
+              <span class="text-label-md font-label-md text-on-surface-variant">Sustrato Activo</span>
+            </div>
+          </div>
+
+          <!-- The Grid Canvas -->
+          <div class="flex-1 grid-canvas relative cursor-crosshair">
+            <canvas id="sim-canvas" class="absolute inset-0 w-full h-full"></canvas>
+          </div>
+
+          <!-- Bottom Status Bar for Canvas -->
+          <div class="flex justify-between items-center px-4 py-2 bg-surface-container-low border-t border-outline-variant">
+            <div class="flex items-center gap-4">
+              <div class="flex items-center gap-2">
+                <span class="text-label-md font-mono-label text-on-surface-variant">Escala:</span>
+                <div id="scale-buttons" class="flex border border-outline-variant rounded overflow-hidden">
+                  <button data-scale="1" class="scale-btn px-2 py-1 bg-surface-container-lowest text-[10px] font-bold border-r border-outline-variant">1m</button>
+                  <button data-scale="10" class="scale-btn px-2 py-1 bg-primary text-on-primary text-[10px] font-bold border-r border-outline-variant">10m</button>
+                  <button data-scale="100" class="scale-btn px-2 py-1 bg-surface-container-lowest text-[10px] font-bold border-r border-outline-variant">100m</button>
+                  <button data-scale="1000" class="scale-btn px-2 py-1 bg-surface-container-lowest text-[10px] font-bold">1km</button>
+                </div>
+              </div>
+            </div>
+            <div id="stat-coord" class="text-label-md font-mono-label text-on-surface-variant">CELDA: [--, --]</div>
+          </div>
+        </div>
+
+        <!-- Simulation Stats / Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-4xl">
+          <div class="bg-surface-container-low p-4 rounded-xl border border-outline-variant flex items-center gap-4">
+            <div class="w-12 h-12 rounded-lg bg-primary-fixed flex items-center justify-center text-primary">
+              <span class="material-symbols-outlined">local_fire_department</span>
+            </div>
+            <div>
+              <p class="text-label-md font-label-md text-on-surface-variant">Fuego Activo</p>
+              <p id="stat-fire-ha" class="text-headline-sm font-headline-sm text-primary">0.00 Ha</p>
+            </div>
+          </div>
+          <div class="bg-surface-container-low p-4 rounded-xl border border-outline-variant flex items-center gap-4">
+            <div class="w-12 h-12 rounded-lg bg-secondary-fixed flex items-center justify-center text-secondary">
+              <span class="material-symbols-outlined">forest</span>
+            </div>
+            <div>
+              <p class="text-label-md font-label-md text-on-surface-variant">Biodiversidad en Riesgo</p>
+              <p id="stat-biodiversity" class="text-headline-sm font-headline-sm text-secondary">Baja</p>
+            </div>
+          </div>
+          <div class="bg-surface-container-low p-4 rounded-xl border border-outline-variant flex items-center gap-4">
+            <div class="w-12 h-12 rounded-lg bg-tertiary-fixed flex items-center justify-center text-tertiary">
+              <span class="material-symbols-outlined">air</span>
+            </div>
+            <div>
+              <p class="text-label-md font-label-md text-on-surface-variant">Viento Actual</p>
+              <p id="stat-wind" class="text-headline-sm font-headline-sm text-on-surface">15 km/h NE</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../scripts/simulation.js"></script>
+</Layout>

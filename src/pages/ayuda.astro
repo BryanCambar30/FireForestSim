@@ -1,0 +1,153 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Ayuda" active="ayuda" bodyClass="simulation-pattern">
+  <main class="flex-1">
+    <div class="max-w-5xl mx-auto px-margin-page py-16 space-y-16">
+      <header class="text-center space-y-4">
+        <h1 class="text-display-lg font-display-lg text-on-surface">Centro de Ayuda y Soporte</h1>
+        <p class="text-body-lg font-body-lg text-on-surface-variant max-w-2xl mx-auto">
+          Encuentra toda la documentación técnica, guías de usuario e información institucional necesaria para
+          operar FireForestSim.
+        </p>
+      </header>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md">
+        <!-- Documentación -->
+        <section class="md:col-span-8 bg-surface-container-lowest border border-outline-variant p-8 rounded-xl shadow-sm hover:shadow-md transition-shadow">
+          <div class="flex items-center gap-4 mb-6">
+            <span class="material-symbols-outlined text-primary text-3xl">menu_book</span>
+            <h2 class="text-headline-md font-headline-md">Documentación del Simulador</h2>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="p-4 bg-surface-container-low rounded-lg border border-outline-variant/30 hover:border-primary transition-colors cursor-pointer">
+              <h3 class="font-bold text-on-surface mb-2">Guía de Inicio Rápido</h3>
+              <p class="text-body-sm">Aprende a configurar tu primera simulación de incendio en 5 minutos.</p>
+            </div>
+            <div class="p-4 bg-surface-container-low rounded-lg border border-outline-variant/30 hover:border-primary transition-colors cursor-pointer">
+              <h3 class="font-bold text-on-surface mb-2">Modelado de Propagación</h3>
+              <p class="text-body-sm">Detalles técnicos sobre el algoritmo de comportamiento del fuego.</p>
+            </div>
+            <div class="p-4 bg-surface-container-low rounded-lg border border-outline-variant/30 hover:border-primary transition-colors cursor-pointer">
+              <h3 class="font-bold text-on-surface mb-2">Variables Ambientales</h3>
+              <p class="text-body-sm">Cómo influyen la humedad, el viento y la vegetación en los resultados.</p>
+            </div>
+            <div class="p-4 bg-surface-container-low rounded-lg border border-outline-variant/30 hover:border-primary transition-colors cursor-pointer">
+              <h3 class="font-bold text-on-surface mb-2">Escala de Cuadrícula</h3>
+              <p class="text-body-sm">Cómo interpretar los resultados a 1m, 10m, 100m y 1km por celda.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- GitHub CTA -->
+        <section class="md:col-span-4 bg-primary text-on-primary p-8 rounded-xl flex flex-col justify-between overflow-hidden relative ripple-effect">
+          <div class="relative z-10">
+            <span class="material-symbols-outlined text-4xl mb-4">code</span>
+            <h2 class="text-headline-sm font-headline-sm mb-2">Repositorio Institucional</h2>
+            <p class="text-body-sm opacity-90 mb-6">Contribuye al desarrollo o revisa el código fuente bajo licencia académica.</p>
+          </div>
+          <a
+            class="relative z-10 inline-flex items-center justify-center gap-2 bg-on-primary text-primary px-4 py-3 rounded-lg font-bold text-label-md hover:bg-surface-container-low transition-colors"
+            href="#"
+          >
+            GitHub Repository
+            <span class="material-symbols-outlined text-sm">open_in_new</span>
+          </a>
+          <div class="absolute -right-10 -bottom-10 opacity-10">
+            <span class="material-symbols-outlined text-[160px]" style="font-variation-settings: 'FILL' 1;">terminal</span>
+          </div>
+        </section>
+
+        <!-- Contacto -->
+        <section class="md:col-span-5 bg-surface-container-lowest border border-outline-variant p-8 rounded-xl">
+          <h2 class="text-headline-sm font-headline-sm mb-6 flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary">contact_support</span>
+            Contacto Institucional
+          </h2>
+          <div class="space-y-6">
+            <div class="flex gap-4">
+              <div class="bg-primary-fixed w-10 h-10 rounded-full flex items-center justify-center text-on-primary-fixed">
+                <span class="material-symbols-outlined">alternate_email</span>
+              </div>
+              <div>
+                <p class="text-label-md font-bold text-on-surface-variant">Correo Electrónico</p>
+                <p class="text-body-md">soporte@fireforestsim.edu</p>
+              </div>
+            </div>
+            <div class="flex gap-4">
+              <div class="bg-primary-fixed w-10 h-10 rounded-full flex items-center justify-center text-on-primary-fixed">
+                <span class="material-symbols-outlined">location_on</span>
+              </div>
+              <div>
+                <p class="text-label-md font-bold text-on-surface-variant">Sede de Investigación</p>
+                <p class="text-body-md">Av. de las Ciencias 450, Ciudad Universitaria</p>
+              </div>
+            </div>
+            <div class="flex gap-4">
+              <div class="bg-primary-fixed w-10 h-10 rounded-full flex items-center justify-center text-on-primary-fixed">
+                <span class="material-symbols-outlined">call</span>
+              </div>
+              <div>
+                <p class="text-label-md font-bold text-on-surface-variant">Línea Técnica</p>
+                <p class="text-body-md">+34 900 123 456</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- FAQ -->
+        <section class="md:col-span-7 bg-surface-container-lowest border border-outline-variant p-8 rounded-xl">
+          <h2 class="text-headline-sm font-headline-sm mb-6">Preguntas Frecuentes</h2>
+          <div class="space-y-4">
+            <details class="group border-b border-outline-variant pb-4" open>
+              <summary class="flex justify-between items-center font-bold cursor-pointer list-none text-on-surface">
+                ¿Es FireForestSim apto para predicción en tiempo real?
+                <span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+              </summary>
+              <p class="text-body-sm text-on-surface-variant mt-2 px-2">
+                No. Es un proyecto educativo e institucional diseñado para simulación académica y entrenamiento de
+                protocolos, no para la toma de decisiones críticas en emergencias reales sin supervisión experta.
+              </p>
+            </details>
+            <details class="group border-b border-outline-variant pb-4">
+              <summary class="flex justify-between items-center font-bold cursor-pointer list-none text-on-surface">
+                ¿Cómo controlo el viento y la vegetación?
+                <span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+              </summary>
+              <p class="text-body-sm text-on-surface-variant mt-2 px-2">
+                En el panel "Simulation Controls" del Simulador puedes ajustar dirección y velocidad del viento,
+                humedad, temperatura y pintar el tipo de vegetación (seca, viva, muerta o húmeda) directamente
+                sobre la cuadrícula.
+              </p>
+            </details>
+            <details class="group border-b border-outline-variant pb-4">
+              <summary class="flex justify-between items-center font-bold cursor-pointer list-none text-on-surface">
+                ¿Qué navegadores son compatibles?
+                <span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+              </summary>
+              <p class="text-body-sm text-on-surface-variant mt-2 px-2">
+                Recomendamos las últimas versiones de Chrome, Firefox o Edge para un rendimiento óptimo del canvas
+                de simulación.
+              </p>
+            </details>
+          </div>
+        </section>
+      </div>
+
+      <div class="rounded-xl overflow-hidden h-64 relative border border-outline-variant">
+        <img
+          class="w-full h-full object-cover"
+          alt="Instalación de investigación de incendios controlados con torres de observación"
+          src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4vzTepx3hLMsjjEg7HUp-6ICcLGi9GrJ4NiFHJV8AgTDFo5MmIN8z2Hw7nwZmEPZ5Y-ZBpIiz4SkH25oMEQznCP2vnq1vS_VsgXmzO41sGc-QkbbHOm7hyMP8HK_g2hxpneyUG-wK3ET9H-opiU40PLWa174goCi4xHHqhdqedPICHceIPs8chMI9lS0aJrZIKDE3dZoNKAT7eEexz_kK2qFF9ufEZz1NZ5j2QodtnbEERnlbJwltdsxlbBsi_OaHR_kcmXZMwQ"
+        />
+        <div class="absolute inset-0 bg-gradient-to-r from-on-surface/80 to-transparent flex items-center px-12">
+          <div class="max-w-md text-on-primary">
+            <h3 class="text-headline-md font-headline-md mb-2">Apoyo a la Investigación</h3>
+            <p class="text-body-sm">Nuestra plataforma es utilizada por universidades para el estudio de la dinámica de ecosistemas.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</Layout>

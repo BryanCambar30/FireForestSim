@@ -1,0 +1,136 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Acerca de" active="acerca" bodyClass="bg-mesh">
+  <main class="flex-1 pb-20">
+    <header class="py-20 px-margin-page max-w-7xl mx-auto text-center">
+      <span class="text-primary font-mono-label text-mono-label uppercase tracking-widest mb-4 block">
+        Proyecto Institucional
+      </span>
+      <h1 class="text-display-lg font-display-lg text-on-surface mb-6">Acerca de FireForestSim</h1>
+      <p class="text-body-lg font-body-lg text-on-surface-variant max-w-3xl mx-auto">
+        Una herramienta de vanguardia diseñada para la simulación precisa de incendios forestales, orientada a la
+        educación científica y la planificación preventiva.
+      </p>
+    </header>
+
+    <section class="px-margin-page max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-gutter-md">
+      <!-- Historia -->
+      <div class="md:col-span-8 bg-surface-container-lowest border border-outline-variant p-panel-padding rounded-xl shadow-sm hover:shadow-md transition-shadow">
+        <div class="flex items-center gap-3 mb-6">
+          <span class="material-symbols-outlined text-primary p-2 bg-primary-fixed rounded-lg">history</span>
+          <h2 class="text-headline-md font-headline-md text-on-surface">Nuestra Historia</h2>
+        </div>
+        <div class="space-y-4 text-on-surface-variant font-body-md text-body-md leading-relaxed">
+          <p>
+            FireForestSim nació en el seno del Departamento de Ingeniería en Sistemas como una respuesta a la
+            creciente necesidad de herramientas digitales accesibles para modelar el comportamiento del fuego. Lo
+            que comenzó como un proyecto de investigación académica se ha transformado en un simulador robusto
+            utilizado por instituciones educativas.
+          </p>
+          <p>
+            A través de años de refinamiento algorítmico, hemos integrado variables meteorológicas complejas y
+            modelos de propagación basados en la física real para ofrecer una experiencia que no solo visualiza,
+            sino que educa sobre los peligros inherentes a los incendios forestales.
+          </p>
+        </div>
+        <div class="mt-8 relative h-64 w-full rounded-lg overflow-hidden border border-outline-variant">
+          <img
+            class="w-full h-full object-cover"
+            alt="Edificio de investigación universitaria moderno al atardecer"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdSkkxhJKZwZ7yAtsXH4jz3Mz3ioKTqU2Ktny3AbEGbsiVDVgKVKMOZyyqeN9j94_Hf6SCiR7qKZEhzKNVFC5Aoo60VykDz4flL6GwO-I0NrwQh6jtajGHfctxB-21DMAdlsnYOY8ByuHAhewphPKwsfmNEN7H3q0AiDBXWZgjdMtaap9yoy3rzKv0196SxthT2C2n8YrogGtuurXnFvIa1LGTZoi3GhasmH5B2goZfIbBZY9swbJO7hzAu-h-MXuLFP1b9VoOGw"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent flex items-end p-6">
+            <p class="text-white text-label-md font-label-md italic">Sede de desarrollo e investigación institucional.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Objetivos -->
+      <div class="md:col-span-4">
+        <div class="bg-secondary-container border border-outline-variant p-panel-padding rounded-xl flex flex-col justify-between h-full">
+          <div>
+            <div class="flex items-center gap-3 mb-4">
+              <span class="material-symbols-outlined text-on-secondary-container" style="font-variation-settings: 'FILL' 1;">verified</span>
+              <h2 class="text-headline-sm font-headline-sm text-on-secondary-container">Objetivos</h2>
+            </div>
+            <ul class="space-y-4">
+              <li class="flex gap-3">
+                <span class="material-symbols-outlined text-secondary text-[20px]">school</span>
+                <p class="text-body-sm font-body-sm text-on-secondary-container">
+                  <strong class="block">Educación</strong> Fomentar la comprensión de los factores que influyen en la ignición y propagación.
+                </p>
+              </li>
+              <li class="flex gap-3">
+                <span class="material-symbols-outlined text-secondary text-[20px]">health_and_safety</span>
+                <p class="text-body-sm font-body-sm text-on-secondary-container">
+                  <strong class="block">Prevención</strong> Identificar zonas críticas y comportamientos de riesgo antes de que ocurran.
+                </p>
+              </li>
+              <li class="flex gap-3">
+                <span class="material-symbols-outlined text-secondary text-[20px]">science</span>
+                <p class="text-body-sm font-body-sm text-on-secondary-container">
+                  <strong class="block">Rigor Científico</strong> Mantener estándares técnicos elevados en cada parámetro de simulación.
+                </p>
+              </li>
+            </ul>
+          </div>
+          <div class="mt-6 pt-6 border-t border-on-secondary-container/10">
+            <p class="text-label-md font-label-md text-on-secondary-container/70">V1.2 Institutional Edition</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Equipo -->
+      <div class="md:col-span-12 bg-surface-container-high border border-outline-variant p-panel-padding rounded-xl">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-8">
+          <div>
+            <h2 class="text-headline-md font-headline-md text-on-surface">Equipo de Desarrollo</h2>
+            <p class="text-body-sm font-body-sm text-on-surface-variant">Expertos dedicados a la resiliencia ambiental.</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+          <div class="bg-surface-container-lowest p-6 rounded-lg border border-outline-variant/30">
+            <h3 class="text-headline-sm font-headline-sm text-primary mb-2">Ingeniería</h3>
+            <p class="text-body-sm font-body-sm text-on-surface-variant">
+              Modelado físico, desarrollo de backend escalable y optimización de algoritmos de malla.
+            </p>
+          </div>
+          <div class="bg-surface-container-lowest p-6 rounded-lg border border-outline-variant/30">
+            <h3 class="text-headline-sm font-headline-sm text-primary mb-2">Diseño UI/UX</h3>
+            <p class="text-body-sm font-body-sm text-on-surface-variant">
+              Visualización de datos complejos y creación de interfaces intuitivas para el control de parámetros.
+            </p>
+          </div>
+          <div class="bg-surface-container-lowest p-6 rounded-lg border border-outline-variant/30">
+            <h3 class="text-headline-sm font-headline-sm text-primary mb-2">Científicos</h3>
+            <p class="text-body-sm font-body-sm text-on-surface-variant">
+              Validación de datos de campo, ecología del fuego y análisis de impacto ambiental forestal.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="mt-20 px-margin-page max-w-4xl mx-auto text-center bg-inverse-surface text-inverse-on-surface p-12 rounded-3xl relative overflow-hidden">
+      <div class="relative z-10">
+        <h2 class="text-headline-lg font-headline-lg mb-4">¿Listo para probar el simulador?</h2>
+        <p class="text-body-md font-body-md mb-8 opacity-90">
+          Experimente con diferentes configuraciones de terreno y condiciones climáticas en tiempo real.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a href="/simulador" class="bg-primary text-on-primary px-8 py-3 rounded-full font-bold hover:bg-primary-container transition-colors shadow-lg">
+            Abrir Simulador
+          </a>
+          <a href="/ayuda" class="border border-inverse-on-surface text-inverse-on-surface px-8 py-3 rounded-full font-bold hover:bg-inverse-on-surface hover:text-inverse-surface transition-colors">
+            Documentación Técnica
+          </a>
+        </div>
+      </div>
+      <div class="absolute -right-20 -bottom-20 w-64 h-64 bg-primary/20 rounded-full blur-3xl"></div>
+      <div class="absolute -left-20 -top-20 w-64 h-64 bg-secondary/10 rounded-full blur-3xl"></div>
+    </section>
+  </main>
+</Layout>
