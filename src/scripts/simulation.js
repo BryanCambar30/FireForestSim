@@ -399,9 +399,10 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   const windSpeedInput = document.getElementById('wind-speed');
+  const windSpeedValue = document.getElementById('wind-speed-value');
   windSpeedInput?.addEventListener('input', (e) => {
-    const v = Number(e.target.value);
-    state.windSpeed = Number.isFinite(v) ? Math.max(0, v) : 0;
+    state.windSpeed = Number(e.target.value);
+    if (windSpeedValue) windSpeedValue.textContent = `${state.windSpeed} km/h`;
     updateStats();
   });
 
