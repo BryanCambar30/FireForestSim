@@ -81,7 +81,8 @@ import Layout from '../layouts/Layout.astro';
           <p class="text-label-md text-on-surface-variant leading-relaxed">
             El relieve del terreno se genera de forma aleatoria en cada simulación (visible como un sutil
             sombreado en la cuadrícula) y acelera la propagación del fuego cuesta arriba, según el factor
-            topográfico <span class="font-mono-label">f(Pendiente)</span> del modelo.
+            topográfico <span class="font-mono-label">f(Pendiente)</span> del modelo. Puedes esculpirlo con
+            la herramienta "Relieve" en la barra del canvas.
           </p>
         </div>
 
@@ -105,6 +106,30 @@ import Layout from '../layouts/Layout.astro';
           <p class="text-label-md text-on-surface-variant">Selecciona un tipo y usa la herramienta "Plantar" sobre la cuadrícula.</p>
         </div>
 
+        <!-- Área de Simulación -->
+        <div class="space-y-4">
+          <h3 class="text-label-md font-label-md uppercase tracking-wider text-outline">Área de Simulación</h3>
+          <div class="space-y-2">
+            <div class="flex justify-between">
+              <label class="text-body-sm font-body-sm" for="grid-resolution">Resolución de la cuadrícula</label>
+              <span id="grid-resolution-value" class="text-mono-label font-mono-label text-primary">48×48</span>
+            </div>
+            <input
+              id="grid-resolution"
+              type="range"
+              min="6"
+              max="120"
+              value="48"
+              class="w-full h-1 bg-surface-container-highest rounded-lg appearance-none cursor-pointer accent-primary"
+            />
+            <p id="area-label" class="text-label-md font-mono-label text-on-surface-variant">Área representada: --</p>
+            <p class="text-label-md text-on-surface-variant leading-relaxed">
+              Más celdas = más área total representada a la escala elegida (por ejemplo, más km² en
+              escala 1km), y menos celdas = un área más pequeña y detallada.
+            </p>
+          </div>
+        </div>
+        
         <!-- Configuración -->
         <div class="space-y-4">
           <h3 class="text-label-md font-label-md uppercase tracking-wider text-outline">Configuración</h3>
@@ -118,6 +143,7 @@ import Layout from '../layouts/Layout.astro';
             </div>
           </div>
         </div>
+
       </div>
 
       <div class="mt-8 pt-4 border-t border-outline-variant">
@@ -147,8 +173,8 @@ import Layout from '../layouts/Layout.astro';
         <!-- Simulation Canvas Wrapper -->
         <div class="relative w-full max-w-4xl aspect-square bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm overflow-hidden flex flex-col">
           <!-- Toolbar for Canvas -->
-          <div class="flex justify-between items-center px-4 py-2 bg-surface-container-low border-b border-outline-variant">
-            <div id="mode-buttons" class="flex gap-4">
+          <div class="flex flex-wrap justify-between items-center gap-3 px-4 py-2 bg-surface-container-low border-b border-outline-variant">
+            <div id="mode-buttons" class="flex items-center gap-4">
               <button data-mode="plant" class="mode-btn flex items-center gap-1 text-label-md font-label-md text-on-surface-variant hover:text-primary transition-colors">
                 <span class="material-symbols-outlined text-[18px]">brush</span>
                 Plantar
@@ -157,10 +183,32 @@ import Layout from '../layouts/Layout.astro';
                 <span class="material-symbols-outlined text-[18px]">local_fire_department</span>
                 Ignición
               </button>
+              <button data-mode="relieve" class="mode-btn flex items-center gap-1 text-label-md font-label-md text-on-surface-variant hover:text-primary transition-colors">
+                <span class="material-symbols-outlined text-[18px]">terrain</span>
+                Relieve
+              </button>
+              <div id="terrain-direction-buttons" class="hidden items-center gap-1 pl-3 ml-1 border-l border-outline-variant">
+                <button data-terrain-dir="up" class="terrain-dir-btn bg-primary text-on-primary w-7 h-7 rounded flex items-center justify-center" title="Elevar terreno">
+                  <span class="material-symbols-outlined text-[16px]">arrow_upward</span>
+                </button>
+                <button data-terrain-dir="down" class="terrain-dir-btn text-on-surface-variant w-7 h-7 rounded flex items-center justify-center" title="Bajar terreno">
+                  <span class="material-symbols-outlined text-[16px]">arrow_downward</span>
+                </button>
+              </div>
             </div>
             <div class="flex items-center gap-2">
-              <span class="material-symbols-outlined text-secondary text-[20px]">eco</span>
-              <span class="text-label-md font-label-md text-on-surface-variant">Sustrato Activo</span>
+              <span class="material-symbols-outlined text-on-surface-variant text-[18px]">brush</span>
+              <span class="text-label-md font-label-md text-on-surface-variant">Pincel:</span>
+              <input
+                id="brush-size"
+                type="range"
+                min="1"
+                max="8"
+                value="2"
+                title="Tamaño del pincel"
+                class="w-20 h-1 bg-surface-container-highest rounded-lg appearance-none cursor-pointer accent-primary"
+              />
+              <span id="brush-size-value" class="text-label-md font-mono-label text-primary w-4 text-center">2</span>
             </div>
           </div>
 
@@ -181,9 +229,15 @@ import Layout from '../layouts/Layout.astro';
                   <button data-scale="1000" class="scale-btn px-2 py-1 bg-surface-container-lowest text-[10px] font-bold">1km</button>
                 </div>
               </div>
+
+              <!-- Area representada en el canvas  -->
+              <div class="flex items-center gap-2">
+                <span class="text-label-md font-mono-label text-on-surface-variant">Área:</span>
+                <span id="area-label-canvas" class="text-label-md font-mono-label text-primary">--</span>
+              </div>
             </div>
             <div id="stat-coord" class="text-label-md font-mono-label text-on-surface-variant">CELDA: [--, --]</div>
-          </div>
+          </div>     
         </div>
 
         <!-- Simulation Stats / Cards -->

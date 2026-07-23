@@ -9,6 +9,11 @@
 //
 // y la transición se resuelve generando un número pseudoaleatorio R ∈ [0,1]
 // (Monte Carlo): la celda se enciende si R < Ptotal.
+//
+// Herramientas de edición sobre la cuadrícula: Plantar (vegetación), Ignición
+// y Relieve (elevar/bajar terreno), todas con tamaño de pincel ajustable.
+// El área total representada por el canvas (resolución × escala) también es
+// ajustable en tiempo real desde el panel lateral.
 // ============================================================================
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -18,12 +23,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // --- Configuración de la cuadrícula -------------------------------------
   // La "escala" (1m / 10m / 100m / 1km) define cuántos metros representa
-  // cada celda del Autómata Celular. Por eso, al cambiar de escala, cambia
-  // también la resolución (nº de celdas) que se dibuja en el canvas: una
-  // escala fina (1m) usa muchas celdas pequeñas; una escala gruesa (1km)
-  // usa pocas celdas, cada una mucho más grande.
+  // cada celda del Autómata Celular. Estos son los valores POR DEFECTO de
+  // resolución (celdas por lado) al elegir cada escala; el usuario puede
+  // luego ajustar la resolución manualmente con el control "Área de Simulación".
   const GRID_RESOLUTION_BY_SCALE = { 1: 80, 10: 48, 100: 30, 1000: 16 };
+  const MIN_RESOLUTION = 6;
+  const MAX_RESOLUTION = 120;
   const BURN_DURATION = 3; // nº de "ticks" que una celda permanece ardiendo antes de convertirse en ceniza
+  const TERRAIN_STEP = 0.06; // cuánto sube/baja la elevación de una celda por cada aplicación del pincel de Relieve
 
   // Estados posibles de una celda
   const STATE_UNBURNED = 0;
@@ -66,7 +73,9 @@ document.addEventListener('DOMContentLoaded', () => {
     scaleMeters: 10,
     speedMultiplier: 2,
     paintVeg: 'viva',
-    mode: 'ignite', // 'plant' | 'ignite'
+    mode: 'ignite', // 'plant' | 'ignite' | 'relieve'
+    terrainDirection: 'up', // 'up' | 'down' — usado por el modo 'relieve'
+    brushSize: 2, // 1 = una sola celda; valores mayores = pincel más grande
     running: false,
     paused: false,
     isDrawing: false,
@@ -143,16 +152,50 @@ document.addEventListener('DOMContentLoaded', () => {
     return cells;
   }
 
-  // Reconstruye la cuadrícula completa (vegetación + relieve) para una
-  // escala dada, ajustando la resolución visible del canvas.
-  function rebuildGridForScale(scaleMeters) {
-    const resolution = GRID_RESOLUTION_BY_SCALE[scaleMeters] || 48;
-    state.gridCols = resolution;
-    state.gridRows = resolution;
-    state.grid = createInitialGrid(state.gridCols, state.gridRows);
+  // --- Área de simulación (resolución × escala) ---------------------------
+  function formatArea(resolution, scaleMeters) {
+    const sideMeters = resolution * scaleMeters;
+    const areaM2 = sideMeters * sideMeters;
+    if (areaM2 >= 1e6) return `${(areaM2 / 1e6).toFixed(2)} km²`;
+    if (areaM2 >= 1e4) return `${(areaM2 / 1e4).toFixed(2)} ha`;
+    return `${areaM2.toFixed(0)} m²`;
   }
 
-  rebuildGridForScale(state.scaleMeters);
+  const gridResolutionInput = document.getElementById('grid-resolution');
+  const gridResolutionValue = document.getElementById('grid-resolution-value');
+  const areaLabel = document.getElementById('area-label');
+  const areaLabelCanvas = document.getElementById('area-label-canvas');
+
+  function updateAreaUI(resolution) {
+    if (gridResolutionValue) gridResolutionValue.textContent = `${resolution}×${resolution}`;
+    if (areaLabel) areaLabel.textContent = `Área representada: ${formatArea(resolution, state.scaleMeters)}`;
+    if (areaLabelCanvas) areaLabelCanvas.textContent = `${formatArea(resolution, state.scaleMeters)}`;
+  }
+
+  // Reconstruye la cuadrícula completa (vegetación + relieve) con una
+  // resolución dada, deteniendo y reseteando la simulación en curso.
+  function rebuildGrid(resolution) {
+    stopLoop();
+    state.running = false;
+    state.paused = false;
+    if (pauseBtn) pauseBtn.textContent = 'PAUSAR';
+    setDeployLabel('Deploy Simulation');
+
+    state.gridCols = resolution;
+    state.gridRows = resolution;
+    state.grid = createInitialGrid(resolution, resolution);
+    updateAreaUI(resolution);
+    draw();
+    updateStats();
+  }
+
+  // Aplica la resolución por defecto asociada a una escala (usada al pulsar
+  // los botones 1m/10m/100m/1km) y sincroniza el slider de resolución.
+  function rebuildGridForScale(scaleMeters) {
+    const resolution = GRID_RESOLUTION_BY_SCALE[scaleMeters] || 48;
+    if (gridResolutionInput) gridResolutionInput.value = String(resolution);
+    rebuildGrid(resolution);
+  }
 
   // --- Canvas: tamaño responsivo -------------------------------------------
   function resizeCanvas() {
@@ -199,7 +242,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Sombreado sutil de relieve (hillshade) sobre celdas aún no quemadas:
         // zonas más altas se aclaran, zonas más bajas se oscurecen ligeramente.
-        // Esto hace visible el factor topográfico f(Pendiente) del modelo.
+        // Esto hace visible el factor topográfico f(Pendiente) del modelo, y
+        // permite ver el efecto del pincel de Relieve al elevar/bajar terreno.
         if (cell.cellState === STATE_UNBURNED) {
           const shade = (cell.elevation - 0.5) * 0.28;
           ctx.fillStyle = shade >= 0 ? `rgba(255,255,255,${shade})` : `rgba(0,0,0,${-shade})`;
@@ -449,8 +493,8 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // Botones de escala de la cuadrícula — al cambiar, se reconstruye la
-  // cuadrícula con la resolución correspondiente, por lo que el tamaño de
-  // los cuadrantes dibujados en el canvas cambia visiblemente.
+  // cuadrícula con la resolución por defecto de esa escala (el usuario
+  // puede luego ajustarla manualmente con el slider de "Área de Simulación").
   const scaleButtons = Array.from(document.querySelectorAll('.scale-btn'));
   function setActiveScaleButton(scale) {
     scaleButtons.forEach((btn) => {
@@ -464,24 +508,51 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.addEventListener('click', () => {
       const newScale = Number(btn.dataset.scale);
       if (newScale === state.scaleMeters) return;
-
       state.scaleMeters = newScale;
       setActiveScaleButton(state.scaleMeters);
-
-      stopLoop();
-      state.running = false;
-      state.paused = false;
-      if (pauseBtn) pauseBtn.textContent = 'PAUSAR';
-      setDeployLabel('Deploy Simulation');
-
       rebuildGridForScale(state.scaleMeters);
-      draw();
-      updateStats();
     });
   });
 
-  // Botones de modo de herramienta (Plantar / Ignición)
+  // Slider de resolución / área simulada — el área mostrada se previsualiza
+  // al instante; la cuadrícula se reconstruye tras una breve pausa (debounce)
+  // para no regenerar el mundo en cada píxel de arrastre del slider.
+  let resolutionDebounceTimer = null;
+  gridResolutionInput?.addEventListener('input', (e) => {
+    const val = Number(e.target.value);
+    updateAreaUI(val); // vista previa inmediata del área
+    clearTimeout(resolutionDebounceTimer);
+    resolutionDebounceTimer = window.setTimeout(() => rebuildGrid(val), 180);
+  });
+
+  // Slider de tamaño de pincel — aplica a Plantar, Ignición y Relieve
+  const brushSizeInput = document.getElementById('brush-size');
+  const brushSizeValue = document.getElementById('brush-size-value');
+  brushSizeInput?.addEventListener('input', (e) => {
+    state.brushSize = Number(e.target.value);
+    if (brushSizeValue) brushSizeValue.textContent = String(state.brushSize);
+  });
+
+  // Botones de dirección del pincel de Relieve (Elevar / Bajar)
+  const terrainDirButtons = Array.from(document.querySelectorAll('.terrain-dir-btn'));
+  function setActiveTerrainDirButton(dir) {
+    terrainDirButtons.forEach((btn) => {
+      const active = btn.dataset.terrainDir === dir;
+      btn.classList.toggle('bg-primary', active);
+      btn.classList.toggle('text-on-primary', active);
+      btn.classList.toggle('text-on-surface-variant', !active);
+    });
+  }
+  terrainDirButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.terrainDirection = btn.dataset.terrainDir;
+      setActiveTerrainDirButton(state.terrainDirection);
+    });
+  });
+
+  // Botones de modo de herramienta (Plantar / Ignición / Relieve)
   const modeButtons = Array.from(document.querySelectorAll('.mode-btn'));
+  const terrainDirWrapper = document.getElementById('terrain-direction-buttons');
   function setActiveModeButton(mode) {
     modeButtons.forEach((btn) => {
       const active = btn.dataset.mode === mode;
@@ -489,6 +560,10 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.classList.toggle('font-bold', active);
       btn.classList.toggle('text-on-surface-variant', !active);
     });
+    if (terrainDirWrapper) {
+      terrainDirWrapper.classList.toggle('hidden', mode !== 'relieve');
+      terrainDirWrapper.classList.toggle('flex', mode === 'relieve');
+    }
   }
   modeButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -535,7 +610,7 @@ document.addEventListener('DOMContentLoaded', () => {
     updateStats();
   });
 
-  // --- Interacción con la cuadrícula (pintar / ignición) ----------------------
+  // --- Interacción con la cuadrícula (pintar / ignición / relieve) ------------
   function cellFromEvent(evt) {
     const rect = canvas.getBoundingClientRect();
     const x = evt.clientX - rect.left;
@@ -546,7 +621,9 @@ document.addEventListener('DOMContentLoaded', () => {
     return { row, col };
   }
 
-  function applyToolAt(row, col) {
+  // Aplica la herramienta activa a UNA celda (sin redibujar) — usado como
+  // paso interno del pincel, que puede tocar varias celdas a la vez.
+  function applySingleCellTool(row, col) {
     const cell = state.grid[idx(row, col)];
     if (state.mode === 'plant') {
       if (cell.cellState === STATE_UNBURNED) {
@@ -556,6 +633,25 @@ document.addEventListener('DOMContentLoaded', () => {
       if (cell.cellState === STATE_UNBURNED && cell.veg !== 'empty') {
         cell.cellState = STATE_BURNING;
         cell.burnTicks = 0;
+      }
+    } else if (state.mode === 'relieve') {
+      const delta = state.terrainDirection === 'down' ? -TERRAIN_STEP : TERRAIN_STEP;
+      cell.elevation = Math.min(1, Math.max(0, cell.elevation + delta));
+    }
+  }
+
+  // Aplica la herramienta activa dentro de un pincel circular centrado en
+  // (centerRow, centerCol), cuyo radio depende de state.brushSize.
+  function applyToolAt(centerRow, centerCol) {
+    const radius = state.brushSize - 1;
+    const radiusSq = radius * radius + 0.5; // margen para un contorno circular más agradable
+    for (let dr = -radius; dr <= radius; dr++) {
+      for (let dc = -radius; dc <= radius; dc++) {
+        if (dr * dr + dc * dc > radiusSq) continue;
+        const r = centerRow + dr;
+        const c = centerCol + dc;
+        if (!inBounds(r, c)) continue;
+        applySingleCellTool(r, c);
       }
     }
     draw();
@@ -590,6 +686,12 @@ document.addEventListener('DOMContentLoaded', () => {
   setActiveSpeedButton(state.speedMultiplier);
   setActiveScaleButton(state.scaleMeters);
   setActiveModeButton(state.mode);
+  setActiveTerrainDirButton(state.terrainDirection);
+  if (brushSizeValue) brushSizeValue.textContent = String(state.brushSize);
+  if (gridResolutionInput) gridResolutionInput.value = String(state.gridCols);
+
+  state.grid = createInitialGrid(state.gridCols, state.gridRows);
+  updateAreaUI(state.gridCols);
   resizeCanvas();
   updateStats();
 });
