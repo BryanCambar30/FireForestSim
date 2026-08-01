@@ -13,12 +13,12 @@ const links = [
 ];
 ---
 
-<nav class="bg-primary flex justify-between items-center w-full px-margin-page py-4 max-w-full sticky top-0 border-b border-outline-variant shadow-sm z-50">
-  <a href="/" class="flex items-center gap-3">
-    <div class="w-9 h-9 bg-on-primary rounded-lg flex items-center justify-center">
+<nav class="sticky top-0 z-50 flex w-full max-w-full items-center justify-between gap-2 border-b border-outline-variant bg-primary px-3 py-3 shadow-sm sm:px-margin-page sm:py-4">
+  <a href="/" class="flex min-w-0 items-center gap-2 sm:gap-3">
+    <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-on-primary">
       <span class="material-symbols-outlined text-primary text-[24px]" style="font-variation-settings: 'FILL' 1;">forest</span>
     </div>
-    <span class="text-headline-md font-headline-md font-bold text-on-primary">FireForestSim</span>
+    <span class="truncate text-lg font-bold text-on-primary sm:text-headline-md sm:font-headline-md">FireForestSim</span>
   </a>
   <div class="hidden md:flex items-center gap-8">
     {links.map((link) => (
@@ -36,7 +36,7 @@ const links = [
   </div>
   <a
     href="/simulador"
-    class="bg-on-primary text-primary px-6 py-2 rounded-lg font-bold hover:bg-primary-fixed transition-all active:scale-95 duration-150 text-label-md"
+    class="shrink-0 rounded-lg bg-on-primary px-3 py-2 text-label-md font-bold text-primary transition-all duration-150 hover:bg-primary-fixed active:scale-95 sm:px-6"
   >
     Iniciar
   </a>

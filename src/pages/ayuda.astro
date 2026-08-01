@@ -3,151 +3,803 @@ import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout title="Ayuda" active="ayuda" bodyClass="simulation-pattern">
-  <main class="flex-1">
-    <div class="max-w-5xl mx-auto px-margin-page py-16 space-y-16">
-      <header class="text-center space-y-4">
-        <h1 class="text-display-lg font-display-lg text-on-surface">Centro de Ayuda y Soporte</h1>
-        <p class="text-body-lg font-body-lg text-on-surface-variant max-w-2xl mx-auto">
-          Encuentra toda la documentación técnica, guías de usuario e información institucional necesaria para
-          operar FireForestSim.
-        </p>
-      </header>
+  <main class="flex-1 pb-20">
+    <!-- Encabezado -->
+    <header class="mx-auto max-w-7xl px-margin-page py-14 text-center sm:py-20">
+      <span class="mb-4 block font-mono-label text-mono-label uppercase tracking-widest text-primary">
+        Centro de aprendizaje
+      </span>
+      <h1 class="mb-5 font-display-lg text-display-lg text-on-surface">Ayuda y documentación</h1>
+      <p class="mx-auto max-w-3xl font-body-lg text-body-lg leading-relaxed text-on-surface-variant">
+        Aprende a configurar el terreno, iniciar un incendio, interpretar los resultados y comprender el modelo
+        educativo utilizado por FireForestSim.
+      </p>
+      <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+        <a
+          href="#guia-inicio"
+          class="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-3 font-bold text-on-primary shadow-md transition-all hover:shadow-lg"
+        >
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">rocket_launch</span>
+          Guía de inicio rápido
+        </a>
+        <a
+          href="/simulador"
+          class="inline-flex items-center justify-center gap-2 rounded-full border border-outline px-7 py-3 font-bold text-on-surface transition-colors hover:bg-surface-container-high"
+        >
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">play_circle</span>
+          Abrir simulador
+        </a>
+      </div>
+    </header>
 
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md">
-        <!-- Documentación -->
-        <section class="md:col-span-8 bg-surface-container-lowest border border-outline-variant p-8 rounded-xl shadow-sm hover:shadow-md transition-shadow">
-          <div class="flex items-center gap-4 mb-6">
-            <span class="material-symbols-outlined text-primary text-3xl">menu_book</span>
-            <h2 class="text-headline-md font-headline-md">Documentación del Simulador</h2>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div class="p-4 bg-surface-container-low rounded-lg border border-outline-variant/30 hover:border-primary transition-colors cursor-pointer">
-              <h3 class="font-bold text-on-surface mb-2">Guía de Inicio Rápido</h3>
-              <p class="text-body-sm">Aprende a configurar tu primera simulación de incendio en 5 minutos.</p>
-            </div>
-            <div class="p-4 bg-surface-container-low rounded-lg border border-outline-variant/30 hover:border-primary transition-colors cursor-pointer">
-              <h3 class="font-bold text-on-surface mb-2">Modelado de Propagación</h3>
-              <p class="text-body-sm">Detalles técnicos sobre el algoritmo de comportamiento del fuego.</p>
-            </div>
-            <div class="p-4 bg-surface-container-low rounded-lg border border-outline-variant/30 hover:border-primary transition-colors cursor-pointer">
-              <h3 class="font-bold text-on-surface mb-2">Variables Ambientales</h3>
-              <p class="text-body-sm">Cómo influyen la humedad, el viento y la vegetación en los resultados.</p>
-            </div>
-            <div class="p-4 bg-surface-container-low rounded-lg border border-outline-variant/30 hover:border-primary transition-colors cursor-pointer">
-              <h3 class="font-bold text-on-surface mb-2">Escala de Cuadrícula</h3>
-              <p class="text-body-sm">Cómo interpretar los resultados a 1m, 10m, 100m y 1km por celda.</p>
-            </div>
-          </div>
-        </section>
+    <div class="mx-auto max-w-7xl space-y-16 px-margin-page">
+      <!-- Guía visible -->
+      <section id="guia-inicio" class="scroll-mt-24" aria-labelledby="quick-start-title">
+        <div class="mb-8 max-w-3xl">
+          <span class="font-mono-label text-mono-label uppercase tracking-wider text-primary">Primeros pasos</span>
+          <h2 id="quick-start-title" class="mt-2 font-headline-lg text-headline-lg text-on-surface">
+            Guía de inicio rápido
+          </h2>
+          <p class="mt-3 font-body-md text-body-md leading-relaxed text-on-surface-variant">
+            Sigue esta secuencia para preparar tu primer escenario y observar la propagación del incendio.
+          </p>
+        </div>
 
-        <!-- GitHub CTA -->
-        <section class="md:col-span-4 bg-primary text-on-primary p-8 rounded-xl flex flex-col justify-between overflow-hidden relative ripple-effect">
-          <div class="relative z-10">
-            <span class="material-symbols-outlined text-4xl mb-4">code</span>
-            <h2 class="text-headline-sm font-headline-sm mb-2">Repositorio Institucional</h2>
-            <p class="text-body-sm opacity-90 mb-6">Contribuye al desarrollo o revisa el código fuente bajo licencia académica.</p>
-          </div>
-          <a
-            class="relative z-10 inline-flex items-center justify-center gap-2 bg-on-primary text-primary px-4 py-3 rounded-lg font-bold text-label-md hover:bg-surface-container-low transition-colors"
-            href="#"
-          >
-            GitHub Repository
-            <span class="material-symbols-outlined text-sm">open_in_new</span>
-          </a>
-          <div class="absolute -right-10 -bottom-10 opacity-10">
-            <span class="material-symbols-outlined text-[160px]" style="font-variation-settings: 'FILL' 1;">terminal</span>
-          </div>
-        </section>
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+          <article class="help-step-card">
+            <span class="help-step-card__number">1</span>
+            <div>
+              <h3 class="font-headline-sm text-headline-sm text-on-surface">Configura el ambiente</h3>
+              <p class="mt-2 font-body-sm text-body-sm leading-relaxed text-on-surface-variant">
+                Ajusta humedad, temperatura, velocidad y dirección del viento desde el panel de controles.
+              </p>
+            </div>
+          </article>
 
-        <!-- Contacto -->
-        <section class="md:col-span-5 bg-surface-container-lowest border border-outline-variant p-8 rounded-xl">
-          <h2 class="text-headline-sm font-headline-sm mb-6 flex items-center gap-2">
-            <span class="material-symbols-outlined text-primary">contact_support</span>
+          <article class="help-step-card">
+            <span class="help-step-card__number">2</span>
+            <div>
+              <h3 class="font-headline-sm text-headline-sm text-on-surface">Define área y escala</h3>
+              <p class="mt-2 font-body-sm text-body-sm leading-relaxed text-on-surface-variant">
+                Selecciona la resolución de la cuadrícula y la escala de 1 m, 10 m, 100 m o 1 km por celda.
+              </p>
+            </div>
+          </article>
+
+          <article class="help-step-card">
+            <span class="help-step-card__number">3</span>
+            <div>
+              <h3 class="font-headline-sm text-headline-sm text-on-surface">Prepara el terreno</h3>
+              <p class="mt-2 font-body-sm text-body-sm leading-relaxed text-on-surface-variant">
+                Elige un tipo de vegetación y usa <strong class="text-on-surface">Plantar</strong>. También puedes modificar
+                la elevación con <strong class="text-on-surface">Relieve</strong>.
+              </p>
+            </div>
+          </article>
+
+          <article class="help-step-card">
+            <span class="help-step-card__number">4</span>
+            <div>
+              <h3 class="font-headline-sm text-headline-sm text-on-surface">Coloca la ignición</h3>
+              <p class="mt-2 font-body-sm text-body-sm leading-relaxed text-on-surface-variant">
+                Selecciona <strong class="text-on-surface">Ignición</strong> y pulsa o arrastra sobre una zona con vegetación
+                para crear uno o varios puntos de inicio.
+              </p>
+            </div>
+          </article>
+
+          <article class="help-step-card">
+            <span class="help-step-card__number">5</span>
+            <div>
+              <h3 class="font-headline-sm text-headline-sm text-on-surface">Ejecuta la simulación</h3>
+              <p class="mt-2 font-body-sm text-body-sm leading-relaxed text-on-surface-variant">
+                Presiona <strong class="text-on-surface">Deploy Simulation</strong>. Puedes pausar, reiniciar o cambiar la
+                velocidad de visualización entre 1x y 4x.
+              </p>
+            </div>
+          </article>
+
+          <article class="help-step-card">
+            <span class="help-step-card__number">6</span>
+            <div>
+              <h3 class="font-headline-sm text-headline-sm text-on-surface">Analiza los resultados</h3>
+              <p class="mt-2 font-body-sm text-body-sm leading-relaxed text-on-surface-variant">
+                Observa la cuadrícula, el fuego activo, la biodiversidad en riesgo y las tarjetas del panel de
+                monitoreo.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Documentación en acordeones -->
+      <section aria-labelledby="documentation-title">
+        <div class="mb-8 max-w-3xl">
+          <span class="font-mono-label text-mono-label uppercase tracking-wider text-primary">Contenido educativo</span>
+          <h2 id="documentation-title" class="mt-2 font-headline-lg text-headline-lg text-on-surface">
+            Conoce cómo funciona el simulador
+          </h2>
+          <p class="mt-3 font-body-md text-body-md leading-relaxed text-on-surface-variant">
+            Abre cada apartado para consultar la explicación que necesites sin abandonar esta página.
+          </p>
+        </div>
+
+        <div class="space-y-4">
+          <!-- Modelo -->
+          <details class="help-accordion" open>
+            <summary class="help-accordion__summary">
+              <span class="help-accordion__heading">
+                <span class="help-accordion__icon bg-primary-fixed text-primary">
+                  <span class="material-symbols-outlined" aria-hidden="true">hub</span>
+                </span>
+                <span>
+                  <span class="help-accordion__eyebrow">Fundamento del sistema</span>
+                  <span class="help-accordion__title">Modelo de propagación</span>
+                </span>
+              </span>
+              <span class="material-symbols-outlined help-accordion__arrow" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="help-accordion__content">
+              <p>
+                FireForestSim combina un <strong class="text-on-surface">autómata celular</strong> con decisiones
+                probabilísticas. El terreno se divide en celdas y cada celda almacena vegetación, elevación y un estado:
+                sin quemar, en llamas o quemado.
+              </p>
+              <div class="mt-5 grid grid-cols-1 gap-3 md:grid-cols-3">
+                <div class="help-mini-card">
+                  <strong>1. Vecindad</strong>
+                  <p>En cada ciclo, las celdas en llamas intentan propagar el fuego a las celdas cercanas.</p>
+                </div>
+                <div class="help-mini-card">
+                  <strong>2. Probabilidad</strong>
+                  <p>La vegetación, el clima, el viento y la pendiente modifican la posibilidad de ignición.</p>
+                </div>
+                <div class="help-mini-card">
+                  <strong>3. Monte Carlo</strong>
+                  <p>Se genera un valor aleatorio para decidir si la ignición ocurre; por eso dos ejecuciones pueden variar.</p>
+                </div>
+              </div>
+              <p class="mt-5 rounded-lg border border-outline-variant/60 bg-surface-container-low p-4 text-body-sm">
+                Una celda permanece ardiendo durante varios ciclos y luego cambia a terreno quemado. La simulación termina
+                cuando ya no quedan celdas con fuego activo.
+              </p>
+            </div>
+          </details>
+
+          <!-- Variables -->
+          <details class="help-accordion">
+            <summary class="help-accordion__summary">
+              <span class="help-accordion__heading">
+                <span class="help-accordion__icon bg-secondary-fixed text-secondary">
+                  <span class="material-symbols-outlined" aria-hidden="true">tune</span>
+                </span>
+                <span>
+                  <span class="help-accordion__eyebrow">Condiciones del escenario</span>
+                  <span class="help-accordion__title">Variables ambientales</span>
+                </span>
+              </span>
+              <span class="material-symbols-outlined help-accordion__arrow" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="help-accordion__content">
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                <article class="help-variable-card">
+                  <span class="material-symbols-outlined text-primary" aria-hidden="true">humidity_percentage</span>
+                  <h3>Humedad</h3>
+                  <p>Los valores altos reducen la probabilidad de que la vegetación cercana se incendie.</p>
+                </article>
+                <article class="help-variable-card">
+                  <span class="material-symbols-outlined text-primary" aria-hidden="true">thermostat</span>
+                  <h3>Temperatura</h3>
+                  <p>Las temperaturas elevadas favorecen la ignición; las bajas dificultan la propagación.</p>
+                </article>
+                <article class="help-variable-card">
+                  <span class="material-symbols-outlined text-primary" aria-hidden="true">air</span>
+                  <h3>Velocidad del viento</h3>
+                  <p>Un viento más intenso aumenta la influencia que ejerce sobre el avance del fuego.</p>
+                </article>
+                <article class="help-variable-card">
+                  <span class="material-symbols-outlined text-primary" aria-hidden="true">explore</span>
+                  <h3>Dirección del viento</h3>
+                  <p>Favorece la ignición de las celdas situadas hacia la dirección seleccionada.</p>
+                </article>
+                <article class="help-variable-card">
+                  <span class="material-symbols-outlined text-primary" aria-hidden="true">landscape</span>
+                  <h3>Pendiente</h3>
+                  <p>El fuego se propaga con mayor facilidad cuesta arriba y con menor facilidad cuesta abajo.</p>
+                </article>
+                <article class="help-variable-card">
+                  <span class="material-symbols-outlined text-primary" aria-hidden="true">forest</span>
+                  <h3>Vegetación</h3>
+                  <p>La vegetación muerta y seca arde con mayor facilidad; la viva y húmeda presenta menor inflamabilidad.</p>
+                </article>
+              </div>
+            </div>
+          </details>
+
+          <!-- Herramientas -->
+          <details class="help-accordion">
+            <summary class="help-accordion__summary">
+              <span class="help-accordion__heading">
+                <span class="help-accordion__icon bg-tertiary-fixed text-tertiary">
+                  <span class="material-symbols-outlined" aria-hidden="true">construction</span>
+                </span>
+                <span>
+                  <span class="help-accordion__eyebrow">Edición de la cuadrícula</span>
+                  <span class="help-accordion__title">Herramientas y controles</span>
+                </span>
+              </span>
+              <span class="material-symbols-outlined help-accordion__arrow" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="help-accordion__content">
+              <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+                <div class="help-tool-row">
+                  <span class="material-symbols-outlined" aria-hidden="true">brush</span>
+                  <div><strong>Plantar</strong><p>Pinta el tipo de vegetación seleccionado sobre las celdas sin quemar.</p></div>
+                </div>
+                <div class="help-tool-row">
+                  <span class="material-symbols-outlined" aria-hidden="true">local_fire_department</span>
+                  <div><strong>Ignición</strong><p>Coloca fuego únicamente sobre celdas que contienen vegetación.</p></div>
+                </div>
+                <div class="help-tool-row">
+                  <span class="material-symbols-outlined" aria-hidden="true">landscape</span>
+                  <div><strong>Relieve</strong><p>Eleva o reduce el terreno para experimentar con el efecto de la pendiente.</p></div>
+                </div>
+                <div class="help-tool-row">
+                  <span class="material-symbols-outlined" aria-hidden="true">format_paint</span>
+                  <div><strong>Tamaño del pincel</strong><p>Amplía el radio de edición para modificar varias celdas al arrastrar.</p></div>
+                </div>
+                <div class="help-tool-row">
+                  <span class="material-symbols-outlined" aria-hidden="true">speed</span>
+                  <div><strong>Velocidad 1x–4x</strong><p>Cambia la rapidez con la que se muestran los ciclos sin alterar el escenario.</p></div>
+                </div>
+                <div class="help-tool-row">
+                  <span class="material-symbols-outlined" aria-hidden="true">pause_circle</span>
+                  <div><strong>Pausar y reiniciar</strong><p>Detén temporalmente la propagación o genera un terreno inicial nuevo.</p></div>
+                </div>
+              </div>
+              <p class="mt-5 text-body-sm text-on-surface-variant">
+                En computadora puedes hacer clic y arrastrar con el mouse. En dispositivos táctiles, pulsa y desliza el
+                dedo sobre la cuadrícula.
+              </p>
+            </div>
+          </details>
+
+          <!-- Colores -->
+          <details class="help-accordion">
+            <summary class="help-accordion__summary">
+              <span class="help-accordion__heading">
+                <span class="help-accordion__icon bg-primary-fixed text-primary">
+                  <span class="material-symbols-outlined" aria-hidden="true">palette</span>
+                </span>
+                <span>
+                  <span class="help-accordion__eyebrow">Lectura visual</span>
+                  <span class="help-accordion__title">Colores y estados del terreno</span>
+                </span>
+              </span>
+              <span class="material-symbols-outlined help-accordion__arrow" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="help-accordion__content">
+              <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                <div class="help-legend-item"><span style="background:#e1e3e4"></span><div><strong>Sin vegetación</strong><p>Terreno vacío que no puede encenderse.</p></div></div>
+                <div class="help-legend-item"><span style="background:#c99a2e"></span><div><strong>Vegetación seca</strong><p>Combustible de inflamabilidad alta.</p></div></div>
+                <div class="help-legend-item"><span style="background:#2a6b2c"></span><div><strong>Vegetación viva</strong><p>Inflamabilidad moderada.</p></div></div>
+                <div class="help-legend-item"><span style="background:#6b5b4d"></span><div><strong>Vegetación muerta</strong><p>Combustible de inflamabilidad alta.</p></div></div>
+                <div class="help-legend-item"><span style="background:#0c5216"></span><div><strong>Vegetación húmeda</strong><p>Inflamabilidad muy baja.</p></div></div>
+                <div class="help-legend-item"><span style="background:linear-gradient(135deg,#ff6a2c 50%,#a43700 50%)"></span><div><strong>Fuego activo</strong><p>La celda está ardiendo actualmente.</p></div></div>
+                <div class="help-legend-item"><span style="background:#3a3532"></span><div><strong>Terreno quemado</strong><p>La vegetación ya fue consumida.</p></div></div>
+                <div class="help-legend-item"><span class="help-relief-swatch"></span><div><strong>Relieve</strong><p>Se observa como un sombreado sutil sobre el color base.</p></div></div>
+              </div>
+            </div>
+          </details>
+
+          <!-- Escala -->
+          <details class="help-accordion">
+            <summary class="help-accordion__summary">
+              <span class="help-accordion__heading">
+                <span class="help-accordion__icon bg-secondary-fixed text-secondary">
+                  <span class="material-symbols-outlined" aria-hidden="true">grid_view</span>
+                </span>
+                <span>
+                  <span class="help-accordion__eyebrow">Tamaño del escenario</span>
+                  <span class="help-accordion__title">Escala y resolución</span>
+                </span>
+              </span>
+              <span class="material-symbols-outlined help-accordion__arrow" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="help-accordion__content">
+              <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+                <article class="rounded-xl border border-outline-variant/60 bg-surface-container-low p-5">
+                  <h3 class="font-headline-sm text-headline-sm text-on-surface">Resolución de la cuadrícula</h3>
+                  <p class="mt-2">
+                    Define cuántas filas y columnas contiene el escenario. Una resolución de 48×48 genera 2,304
+                    celdas. Una cuadrícula más grande permite representar más posiciones, pero exige más procesamiento.
+                  </p>
+                </article>
+                <article class="rounded-xl border border-outline-variant/60 bg-surface-container-low p-5">
+                  <h3 class="font-headline-sm text-headline-sm text-on-surface">Escala por celda</h3>
+                  <p class="mt-2">
+                    Indica la longitud del lado de cada celda: 1 m, 10 m, 100 m o 1 km. El área de una celda es el
+                    cuadrado de esa medida.
+                  </p>
+                </article>
+              </div>
+              <div class="mt-5 overflow-x-auto rounded-xl border border-outline-variant/60">
+                <table class="w-full min-w-[34rem] border-collapse text-left text-body-sm">
+                  <thead class="bg-surface-container-high text-on-surface">
+                    <tr><th class="p-3">Escala</th><th class="p-3">Área de una celda</th><th class="p-3">Uso orientativo</th></tr>
+                  </thead>
+                  <tbody class="divide-y divide-outline-variant/50">
+                    <tr><td class="p-3 font-bold">1 m</td><td class="p-3">1 m²</td><td class="p-3">Detalle muy localizado</td></tr>
+                    <tr><td class="p-3 font-bold">10 m</td><td class="p-3">100 m²</td><td class="p-3">Zona pequeña o parcela</td></tr>
+                    <tr><td class="p-3 font-bold">100 m</td><td class="p-3">10,000 m² = 1 ha</td><td class="p-3">Área forestal amplia</td></tr>
+                    <tr><td class="p-3 font-bold">1 km</td><td class="p-3">1 km²</td><td class="p-3">Representación regional</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="mt-4 rounded-lg border border-outline-variant/60 bg-surface-container-low p-4 text-body-sm">
+                Al cambiar la escala o la resolución, el simulador reconstruye la cuadrícula y reinicia los resultados
+                del escenario anterior.
+              </p>
+            </div>
+          </details>
+
+          <!-- Monitoreo -->
+          <details class="help-accordion">
+            <summary class="help-accordion__summary">
+              <span class="help-accordion__heading">
+                <span class="help-accordion__icon bg-error-container text-error">
+                  <span class="material-symbols-outlined" aria-hidden="true">monitoring</span>
+                </span>
+                <span>
+                  <span class="help-accordion__eyebrow">Interpretación de resultados</span>
+                  <span class="help-accordion__title">Panel de monitoreo</span>
+                </span>
+              </span>
+              <span class="material-symbols-outlined help-accordion__arrow" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="help-accordion__content">
+              <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+                <article class="help-metric-card"><strong>Área afectada</strong><p>Suma las celdas que están ardiendo y las que ya quedaron quemadas.</p></article>
+                <article class="help-metric-card"><strong>Área no afectada</strong><p>Representa las celdas que todavía no han sido alcanzadas por el incendio.</p></article>
+                <article class="help-metric-card"><strong>Área en llamas</strong><p>Mide únicamente las celdas con fuego activo en el momento actual.</p></article>
+                <article class="help-metric-card"><strong>Estado del incendio</strong><p>Resume la situación mediante una categoría calculada a partir del fuego activo y su tendencia.</p></article>
+              </div>
+              <div class="mt-5">
+                <h3 class="font-headline-sm text-headline-sm text-on-surface">Estados posibles</h3>
+                <div class="mt-3 flex flex-wrap gap-2">
+                  <span class="help-status-chip">Sin iniciar</span>
+                  <span class="help-status-chip">Preparado</span>
+                  <span class="help-status-chip">En expansión</span>
+                  <span class="help-status-chip">Estable</span>
+                  <span class="help-status-chip">Disminuyendo</span>
+                  <span class="help-status-chip">Crítico</span>
+                  <span class="help-status-chip">Pausado</span>
+                  <span class="help-status-chip">Extinguido</span>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <!-- Limitaciones -->
+          <details class="help-accordion">
+            <summary class="help-accordion__summary">
+              <span class="help-accordion__heading">
+                <span class="help-accordion__icon bg-surface-container-high text-on-surface-variant">
+                  <span class="material-symbols-outlined" aria-hidden="true">verified_user</span>
+                </span>
+                <span>
+                  <span class="help-accordion__eyebrow">Uso responsable</span>
+                  <span class="help-accordion__title">Alcance y limitaciones</span>
+                </span>
+              </span>
+              <span class="material-symbols-outlined help-accordion__arrow" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="help-accordion__content">
+              <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+                <div class="rounded-xl border border-secondary/25 bg-secondary-container p-5 text-on-secondary-container">
+                  <h3 class="flex items-center gap-2 font-headline-sm text-headline-sm">
+                    <span class="material-symbols-outlined" aria-hidden="true">school</span> Alcance educativo
+                  </h3>
+                  <p class="mt-3 leading-relaxed">
+                    Permite construir escenarios, experimentar con variables, observar tendencias y comparar relaciones
+                    de causa y efecto relacionadas con la propagación del fuego.
+                  </p>
+                </div>
+                <div class="rounded-xl border border-error/25 bg-error-container p-5 text-on-error-container">
+                  <h3 class="flex items-center gap-2 font-headline-sm text-headline-sm">
+                    <span class="material-symbols-outlined" aria-hidden="true">warning</span> Limitaciones
+                  </h3>
+                  <p class="mt-3 leading-relaxed">
+                    No utiliza datos meteorológicos en tiempo real, no reproduce todos los procesos físicos y no debe
+                    emplearse para tomar decisiones durante una emergencia forestal real.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- Preguntas frecuentes -->
+      <section aria-labelledby="faq-title">
+        <div class="mb-8 max-w-3xl">
+          <span class="font-mono-label text-mono-label uppercase tracking-wider text-primary">Consultas comunes</span>
+          <h2 id="faq-title" class="mt-2 font-headline-lg text-headline-lg text-on-surface">Preguntas frecuentes</h2>
+        </div>
+        <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+          <details class="help-faq" open>
+            <summary>¿Por qué el incendio no se propaga?<span class="material-symbols-outlined" aria-hidden="true">add</span></summary>
+            <p>Puede ocurrir por una humedad alta, temperatura baja, vegetación húmeda, ausencia de combustible alrededor o porque todavía no se colocó un punto de ignición válido.</p>
+          </details>
+          <details class="help-faq">
+            <summary>¿Por qué cada ejecución produce resultados diferentes?<span class="material-symbols-outlined" aria-hidden="true">add</span></summary>
+            <p>La propagación incluye decisiones aleatorias. Aunque se mantenga la misma configuración, la probabilidad puede producir rutas y áreas afectadas ligeramente distintas.</p>
+          </details>
+          <details class="help-faq">
+            <summary>¿Qué sucede al cambiar la escala o resolución?<span class="material-symbols-outlined" aria-hidden="true">add</span></summary>
+            <p>Se reconstruye el terreno y se reinician el fuego y las métricas, porque cambia el número de celdas o el área física representada por cada una.</p>
+          </details>
+          <details class="help-faq">
+            <summary>¿Cómo detengo o reinicio la simulación?<span class="material-symbols-outlined" aria-hidden="true">add</span></summary>
+            <p>Usa Pausar para detener temporalmente los ciclos. Reiniciar crea una cuadrícula nueva y elimina el escenario y los resultados actuales.</p>
+          </details>
+          <details class="help-faq lg:col-span-2">
+            <summary>¿Qué significa el estado “Crítico”?<span class="material-symbols-outlined" aria-hidden="true">add</span></summary>
+            <p>Indica que una proporción elevada del terreno está comprometida o que existe una cantidad considerable de celdas ardiendo simultáneamente.</p>
+          </details>
+        </div>
+      </section>
+
+      <!-- Bloques institucionales conservados -->
+      <section class="grid grid-cols-1 gap-gutter-md md:grid-cols-12" aria-label="Información institucional">
+        <article class="relative overflow-hidden rounded-xl bg-primary p-8 text-on-primary ripple-effect md:col-span-5">
+          <div class="relative z-10 flex h-full flex-col justify-between">
+            <div>
+              <span class="material-symbols-outlined mb-4 text-4xl" aria-hidden="true">code</span>
+              <h2 class="font-headline-sm text-headline-sm">Repositorio Institucional</h2>
+              <p class="mb-6 mt-2 font-body-sm text-body-sm opacity-90">
+                Contribuye al desarrollo o revisa el código fuente bajo licencia académica.
+              </p>
+            </div>
+            <a
+              class="inline-flex items-center justify-center gap-2 rounded-lg bg-on-primary px-4 py-3 font-bold text-primary transition-colors hover:bg-surface-container-low"
+              href="https://github.com/BryanCambar30/FireForestSim.git"
+              target="_blank"
+              rel="noreferrer"
+            >
+              GitHub Repository
+              <span class="material-symbols-outlined text-sm" aria-hidden="true">open_in_new</span>
+            </a>
+          </div>
+          <div class="absolute -bottom-10 -right-10 opacity-10">
+            <span class="material-symbols-outlined text-[160px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">terminal</span>
+          </div>
+        </article>
+
+        <article class="rounded-xl border border-outline-variant bg-surface-container-lowest p-8 md:col-span-7">
+          <h2 class="mb-6 flex items-center gap-2 font-headline-sm text-headline-sm">
+            <span class="material-symbols-outlined text-primary" aria-hidden="true">contact_support</span>
             Contacto Institucional
           </h2>
-          <div class="space-y-6">
+          <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
             <div class="flex gap-4">
-              <div class="bg-primary-fixed w-10 h-10 rounded-full flex items-center justify-center text-on-primary-fixed">
-                <span class="material-symbols-outlined">alternate_email</span>
+              <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary-fixed text-on-primary-fixed">
+                <span class="material-symbols-outlined" aria-hidden="true">alternate_email</span>
               </div>
               <div>
-                <p class="text-label-md font-bold text-on-surface-variant">Correo Electrónico</p>
-                <p class="text-body-md">soporte@fireforestsim.edu</p>
+                <p class="font-label-md text-label-md font-bold text-on-surface-variant">Correo Electrónico</p>
+                <p class="font-body-md text-body-md break-all">soporte@fireforestsim.edu</p>
               </div>
             </div>
             <div class="flex gap-4">
-              <div class="bg-primary-fixed w-10 h-10 rounded-full flex items-center justify-center text-on-primary-fixed">
-                <span class="material-symbols-outlined">location_on</span>
+              <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary-fixed text-on-primary-fixed">
+                <span class="material-symbols-outlined" aria-hidden="true">call</span>
               </div>
               <div>
-                <p class="text-label-md font-bold text-on-surface-variant">Sede de Investigación</p>
-                <p class="text-body-md">Av. de las Ciencias 450, Ciudad Universitaria</p>
+                <p class="font-label-md text-label-md font-bold text-on-surface-variant">Línea Técnica</p>
+                <p class="font-body-md text-body-md">+34 900 123 456</p>
               </div>
             </div>
-            <div class="flex gap-4">
-              <div class="bg-primary-fixed w-10 h-10 rounded-full flex items-center justify-center text-on-primary-fixed">
-                <span class="material-symbols-outlined">call</span>
+            <div class="flex gap-4 sm:col-span-2">
+              <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary-fixed text-on-primary-fixed">
+                <span class="material-symbols-outlined" aria-hidden="true">location_on</span>
               </div>
               <div>
-                <p class="text-label-md font-bold text-on-surface-variant">Línea Técnica</p>
-                <p class="text-body-md">+34 900 123 456</p>
+                <p class="font-label-md text-label-md font-bold text-on-surface-variant">Sede de Investigación</p>
+                <p class="font-body-md text-body-md">Av. de las Ciencias 450, Ciudad Universitaria</p>
               </div>
             </div>
           </div>
-        </section>
+        </article>
+      </section>
 
-        <!-- FAQ -->
-        <section class="md:col-span-7 bg-surface-container-lowest border border-outline-variant p-8 rounded-xl">
-          <h2 class="text-headline-sm font-headline-sm mb-6">Preguntas Frecuentes</h2>
-          <div class="space-y-4">
-            <details class="group border-b border-outline-variant pb-4" open>
-              <summary class="flex justify-between items-center font-bold cursor-pointer list-none text-on-surface">
-                ¿Es FireForestSim apto para predicción en tiempo real?
-                <span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
-              </summary>
-              <p class="text-body-sm text-on-surface-variant mt-2 px-2">
-                No. Es un proyecto educativo e institucional diseñado para simulación académica y entrenamiento de
-                protocolos, no para la toma de decisiones críticas en emergencias reales sin supervisión experta.
-              </p>
-            </details>
-            <details class="group border-b border-outline-variant pb-4">
-              <summary class="flex justify-between items-center font-bold cursor-pointer list-none text-on-surface">
-                ¿Cómo controlo el viento y la vegetación?
-                <span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
-              </summary>
-              <p class="text-body-sm text-on-surface-variant mt-2 px-2">
-                En el panel "Simulation Controls" del Simulador puedes ajustar dirección y velocidad del viento,
-                humedad, temperatura y pintar el tipo de vegetación (seca, viva, muerta o húmeda) directamente
-                sobre la cuadrícula.
-              </p>
-            </details>
-            <details class="group border-b border-outline-variant pb-4">
-              <summary class="flex justify-between items-center font-bold cursor-pointer list-none text-on-surface">
-                ¿Qué navegadores son compatibles?
-                <span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
-              </summary>
-              <p class="text-body-sm text-on-surface-variant mt-2 px-2">
-                Recomendamos las últimas versiones de Chrome, Firefox o Edge para un rendimiento óptimo del canvas
-                de simulación.
-              </p>
-            </details>
-          </div>
-        </section>
-      </div>
-
-      <div class="rounded-xl overflow-hidden h-64 relative border border-outline-variant">
-        <img
-          class="w-full h-full object-cover"
-          alt="Instalación de investigación de incendios controlados con torres de observación"
-          src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4vzTepx3hLMsjjEg7HUp-6ICcLGi9GrJ4NiFHJV8AgTDFo5MmIN8z2Hw7nwZmEPZ5Y-ZBpIiz4SkH25oMEQznCP2vnq1vS_VsgXmzO41sGc-QkbbHOm7hyMP8HK_g2hxpneyUG-wK3ET9H-opiU40PLWa174goCi4xHHqhdqedPICHceIPs8chMI9lS0aJrZIKDE3dZoNKAT7eEexz_kK2qFF9ufEZz1NZ5j2QodtnbEERnlbJwltdsxlbBsi_OaHR_kcmXZMwQ"
-        />
-        <div class="absolute inset-0 bg-gradient-to-r from-on-surface/80 to-transparent flex items-center px-12">
-          <div class="max-w-md text-on-primary">
-            <h3 class="text-headline-md font-headline-md mb-2">Apoyo a la Investigación</h3>
-            <p class="text-body-sm">Nuestra plataforma es utilizada por universidades para el estudio de la dinámica de ecosistemas.</p>
-          </div>
+      <!-- CTA final -->
+      <section class="relative overflow-hidden rounded-3xl bg-inverse-surface px-6 py-12 text-center text-inverse-on-surface sm:px-12">
+        <div class="relative z-10 mx-auto max-w-2xl">
+          <h2 class="font-headline-lg text-headline-lg">¿Listo para experimentar?</h2>
+          <p class="mt-3 font-body-md text-body-md opacity-90">
+            Aplica lo aprendido, construye un escenario y compara cómo cambian los resultados al modificar las condiciones.
+          </p>
+          <a
+            href="/simulador"
+            class="mt-7 inline-flex items-center justify-center gap-2 rounded-full bg-primary px-8 py-3 font-bold text-on-primary shadow-lg transition-colors hover:bg-primary-container"
+          >
+            <span class="material-symbols-outlined" aria-hidden="true">play_arrow</span>
+            Comenzar simulación
+          </a>
         </div>
-      </div>
+        <div class="absolute -bottom-20 -right-20 h-64 w-64 rounded-full bg-primary/20 blur-3xl"></div>
+        <div class="absolute -left-20 -top-20 h-64 w-64 rounded-full bg-secondary/10 blur-3xl"></div>
+      </section>
     </div>
   </main>
 </Layout>
+
+<style>
+  .help-step-card {
+    display: flex;
+    gap: 1rem;
+    min-height: 9rem;
+    padding: 1.25rem;
+    border: 1px solid #e3bfb2;
+    border-radius: 0.75rem;
+    background: #ffffff;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
+  }
+
+  .help-step-card__number {
+    display: flex;
+    width: 2.5rem;
+    height: 2.5rem;
+    flex: 0 0 2.5rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    background: #a43700;
+    color: #ffffff;
+    font-weight: 800;
+  }
+
+  .help-accordion {
+    overflow: hidden;
+    border: 1px solid #e3bfb2;
+    border-radius: 0.9rem;
+    background: #ffffff;
+    transition: border-color 180ms ease, box-shadow 180ms ease;
+  }
+
+  .help-accordion[open] {
+    border-color: color-mix(in srgb, #a43700 45%, transparent);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.06);
+  }
+
+  .help-accordion__summary {
+    display: flex;
+    min-height: 5.25rem;
+    cursor: pointer;
+    list-style: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+  }
+
+  .help-accordion__summary::-webkit-details-marker,
+  .help-faq summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .help-accordion__heading {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 0.9rem;
+  }
+
+  .help-accordion__icon {
+    display: flex;
+    width: 2.75rem;
+    height: 2.75rem;
+    flex: 0 0 2.75rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.75rem;
+  }
+
+  .help-accordion__eyebrow,
+  .help-accordion__title {
+    display: block;
+  }
+
+  .help-accordion__eyebrow {
+    margin-bottom: 0.15rem;
+    color: #5a4138;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .help-accordion__title {
+    color: #191c1d;
+    font-size: 1.05rem;
+    font-weight: 800;
+  }
+
+  .help-accordion__arrow {
+    transition: transform 180ms ease;
+  }
+
+  .help-accordion[open] .help-accordion__arrow {
+    transform: rotate(180deg);
+  }
+
+  .help-accordion__content {
+    border-top: 1px solid #e3bfb2;
+    padding: 1.25rem;
+    color: #5a4138;
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
+  .help-mini-card,
+  .help-metric-card {
+    border: 1px solid color-mix(in srgb, #e3bfb2 65%, transparent);
+    border-radius: 0.75rem;
+    background: #f2f4f5;
+    padding: 1rem;
+  }
+
+  .help-mini-card strong,
+  .help-metric-card strong {
+    display: block;
+    margin-bottom: 0.35rem;
+    color: #191c1d;
+  }
+
+  .help-variable-card {
+    min-height: 9rem;
+    border: 1px solid color-mix(in srgb, #e3bfb2 65%, transparent);
+    border-radius: 0.75rem;
+    background: #f2f4f5;
+    padding: 1rem;
+  }
+
+  .help-variable-card h3 {
+    margin-top: 0.45rem;
+    color: #191c1d;
+    font-weight: 800;
+  }
+
+  .help-variable-card p {
+    margin-top: 0.35rem;
+    font-size: 0.875rem;
+    line-height: 1.55;
+  }
+
+  .help-tool-row {
+    display: flex;
+    gap: 0.85rem;
+    border-radius: 0.75rem;
+    background: #f2f4f5;
+    padding: 1rem;
+  }
+
+  .help-tool-row > .material-symbols-outlined {
+    color: #a43700;
+  }
+
+  .help-tool-row strong {
+    color: #191c1d;
+  }
+
+  .help-tool-row p {
+    margin-top: 0.2rem;
+    font-size: 0.875rem;
+  }
+
+  .help-legend-item {
+    display: flex;
+    min-height: 5rem;
+    align-items: flex-start;
+    gap: 0.75rem;
+    border-radius: 0.75rem;
+    background: #f2f4f5;
+    padding: 0.9rem;
+  }
+
+  .help-legend-item > span:first-child {
+    width: 1.3rem;
+    height: 1.3rem;
+    flex: 0 0 1.3rem;
+    border: 1px solid rgb(0 0 0 / 0.15);
+    border-radius: 0.3rem;
+  }
+
+  .help-legend-item strong {
+    color: #191c1d;
+    font-size: 0.875rem;
+  }
+
+  .help-legend-item p {
+    margin-top: 0.1rem;
+    font-size: 0.75rem;
+    line-height: 1.4;
+  }
+
+  .help-relief-swatch {
+    background:
+      linear-gradient(135deg, rgb(255 255 255 / 0.45), rgb(0 0 0 / 0.25)),
+      #2a6b2c;
+  }
+
+  .help-status-chip {
+    border: 1px solid #e3bfb2;
+    border-radius: 999px;
+    background: #f2f4f5;
+    padding: 0.4rem 0.75rem;
+    color: #191c1d;
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+
+  .help-faq {
+    border: 1px solid #e3bfb2;
+    border-radius: 0.75rem;
+    background: #ffffff;
+    padding: 0 1rem;
+  }
+
+  .help-faq summary {
+    display: flex;
+    min-height: 4.25rem;
+    cursor: pointer;
+    list-style: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    color: #191c1d;
+    font-weight: 800;
+  }
+
+  .help-faq summary .material-symbols-outlined {
+    transition: transform 180ms ease;
+  }
+
+  .help-faq[open] summary .material-symbols-outlined {
+    transform: rotate(45deg);
+  }
+
+  .help-faq p {
+    border-top: 1px solid #e3bfb2;
+    padding: 1rem 0;
+    color: #5a4138;
+    font-size: 0.9rem;
+    line-height: 1.65;
+  }
+
+  @media (max-width: 639px) {
+    .help-accordion__summary {
+      min-height: 4.75rem;
+      padding: 0.85rem;
+    }
+
+    .help-accordion__icon {
+      width: 2.4rem;
+      height: 2.4rem;
+      flex-basis: 2.4rem;
+    }
+
+    .help-accordion__eyebrow {
+      display: none;
+    }
+
+    .help-accordion__title {
+      font-size: 0.95rem;
+    }
+
+    .help-accordion__content {
+      padding: 1rem;
+    }
+  }
+</style>

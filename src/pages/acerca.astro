@@ -4,133 +4,171 @@ import Layout from '../layouts/Layout.astro';
 
 <Layout title="Acerca de" active="acerca" bodyClass="bg-mesh">
   <main class="flex-1 pb-20">
-    <header class="py-20 px-margin-page max-w-7xl mx-auto text-center">
-      <span class="text-primary font-mono-label text-mono-label uppercase tracking-widest mb-4 block">
-        Proyecto Institucional
+    <header class="mx-auto max-w-7xl px-margin-page py-16 text-center sm:py-20">
+      <span class="mb-4 block font-mono-label text-mono-label uppercase tracking-widest text-primary">
+        Proyecto educativo
       </span>
-      <h1 class="text-display-lg font-display-lg text-on-surface mb-6">Acerca de FireForestSim</h1>
-      <p class="text-body-lg font-body-lg text-on-surface-variant max-w-3xl mx-auto">
-        Una herramienta de vanguardia diseñada para la simulación precisa de incendios forestales, orientada a la
-        educación científica y la planificación preventiva.
+      <h1 class="mb-6 font-display-lg text-display-lg text-on-surface">Acerca de FireForestSim</h1>
+      <p class="mx-auto max-w-3xl font-body-lg text-body-lg text-on-surface-variant">
+        Una herramienta interactiva para explorar cómo las condiciones ambientales y las características del terreno
+        influyen en la propagación de un incendio forestal.
       </p>
     </header>
 
-    <section class="px-margin-page max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-gutter-md">
-      <!-- Historia -->
-      <div class="md:col-span-8 bg-surface-container-lowest border border-outline-variant p-panel-padding rounded-xl shadow-sm hover:shadow-md transition-shadow">
-        <div class="flex items-center gap-3 mb-6">
-          <span class="material-symbols-outlined text-primary p-2 bg-primary-fixed rounded-lg">history</span>
-          <h2 class="text-headline-md font-headline-md text-on-surface">Nuestra Historia</h2>
-        </div>
-        <div class="space-y-4 text-on-surface-variant font-body-md text-body-md leading-relaxed">
-          <p>
-            FireForestSim nació en el seno del Departamento de Ingeniería en Sistemas como una respuesta a la
-            creciente necesidad de herramientas digitales accesibles para modelar el comportamiento del fuego. Lo
-            que comenzó como un proyecto de investigación académica se ha transformado en un simulador robusto
-            utilizado por instituciones educativas.
-          </p>
-          <p>
-            A través de años de refinamiento algorítmico, hemos integrado variables meteorológicas complejas y
-            modelos de propagación basados en la física real para ofrecer una experiencia que no solo visualiza,
-            sino que educa sobre los peligros inherentes a los incendios forestales.
-          </p>
-        </div>
-        <div class="mt-8 relative h-64 w-full rounded-lg overflow-hidden border border-outline-variant">
-          <img
-            class="w-full h-full object-cover"
-            alt="Edificio de investigación universitaria moderno al atardecer"
-            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdSkkxhJKZwZ7yAtsXH4jz3Mz3ioKTqU2Ktny3AbEGbsiVDVgKVKMOZyyqeN9j94_Hf6SCiR7qKZEhzKNVFC5Aoo60VykDz4flL6GwO-I0NrwQh6jtajGHfctxB-21DMAdlsnYOY8ByuHAhewphPKwsfmNEN7H3q0AiDBXWZgjdMtaap9yoy3rzKv0196SxthT2C2n8YrogGtuurXnFvIa1LGTZoi3GhasmH5B2goZfIbBZY9swbJO7hzAu-h-MXuLFP1b9VoOGw"
-          />
-          <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent flex items-end p-6">
-            <p class="text-white text-label-md font-label-md italic">Sede de desarrollo e investigación institucional.</p>
+    <section class="mx-auto grid max-w-7xl grid-cols-1 gap-gutter-md px-margin-page md:grid-cols-12">
+      <!-- Qué es FireForestSim -->
+      <article class="rounded-xl border border-outline-variant bg-surface-container-lowest p-panel-padding shadow-sm transition-shadow hover:shadow-md md:col-span-7">
+        <div class="mb-6 flex items-center gap-3">
+          <span class="material-symbols-outlined rounded-lg bg-primary-fixed p-2 text-primary" aria-hidden="true">forest</span>
+          <div>
+            <span class="font-mono-label text-mono-label uppercase tracking-wider text-primary">Información general</span>
+            <h2 class="font-headline-md text-headline-md text-on-surface">¿Qué es FireForestSim?</h2>
           </div>
         </div>
-      </div>
+        <div class="space-y-4 font-body-md text-body-md leading-relaxed text-on-surface-variant">
+          <p>
+            FireForestSim es un simulador educativo de incendios forestales que representa el terreno mediante una
+            cuadrícula interactiva. Cada celda puede contener diferentes tipos de vegetación, relieve y estados del
+            fuego, permitiendo observar de forma visual cómo cambia el incendio durante cada ciclo.
+          </p>
+          <p>
+            El usuario puede modificar parámetros como humedad, temperatura, velocidad y dirección del viento, además
+            de editar la vegetación, el relieve y los puntos de ignición antes o durante la experiencia.
+          </p>
+        </div>
+      </article>
 
-      <!-- Objetivos -->
-      <div class="md:col-span-4">
-        <div class="bg-secondary-container border border-outline-variant p-panel-padding rounded-xl flex flex-col justify-between h-full">
+      <!-- Para qué fue creado -->
+      <article class="flex h-full flex-col justify-between rounded-xl border border-outline-variant bg-secondary-container p-panel-padding md:col-span-5">
+        <div>
+          <div class="mb-5 flex items-center gap-3">
+            <span class="material-symbols-outlined text-on-secondary-container" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">lightbulb</span>
+            <h2 class="font-headline-sm text-headline-sm text-on-secondary-container">¿Para qué fue creado?</h2>
+          </div>
+          <p class="font-body-md text-body-md leading-relaxed text-on-secondary-container">
+            Fue creado para ofrecer un entorno seguro y accesible en el que estudiantes y usuarios puedan experimentar
+            con distintos escenarios, comparar resultados y reconocer los factores que favorecen o reducen la
+            propagación del fuego sin exponerse a un incendio real.
+          </p>
+        </div>
+        <div class="mt-6 border-t border-on-secondary-container/10 pt-5">
+          <p class="font-label-md text-label-md text-on-secondary-container/75">
+            Aprendizaje mediante experimentación y observación.
+          </p>
+        </div>
+      </article>
+
+      <!-- Objetivo educativo -->
+      <article class="rounded-xl border border-outline-variant bg-surface-container-high p-panel-padding md:col-span-4">
+        <div class="mb-5 flex items-center gap-3">
+          <span class="material-symbols-outlined rounded-lg bg-surface-container-lowest p-2 text-primary" aria-hidden="true">school</span>
+          <h2 class="font-headline-sm text-headline-sm text-on-surface">Objetivo educativo</h2>
+        </div>
+        <p class="font-body-md text-body-md leading-relaxed text-on-surface-variant">
+          Facilitar la comprensión de la dinámica de los incendios forestales mediante una representación visual en la
+          que sea posible relacionar las decisiones del usuario con los cambios observados en la cuadrícula y en el
+          panel de monitoreo.
+        </p>
+        <div class="mt-6 rounded-lg border border-outline-variant/50 bg-surface-container-lowest p-4">
+          <p class="font-label-md text-label-md leading-relaxed text-on-surface-variant">
+            El propósito no es memorizar valores, sino analizar relaciones de causa y efecto entre el ambiente, el
+            combustible vegetal, el terreno y el comportamiento del fuego.
+          </p>
+        </div>
+      </article>
+
+      <!-- Modelo utilizado -->
+      <article class="rounded-xl border border-outline-variant bg-surface-container-lowest p-panel-padding shadow-sm md:col-span-8">
+        <div class="mb-6 flex items-center gap-3">
+          <span class="material-symbols-outlined rounded-lg bg-primary-fixed p-2 text-primary" aria-hidden="true">hub</span>
           <div>
-            <div class="flex items-center gap-3 mb-4">
-              <span class="material-symbols-outlined text-on-secondary-container" style="font-variation-settings: 'FILL' 1;">verified</span>
-              <h2 class="text-headline-sm font-headline-sm text-on-secondary-container">Objetivos</h2>
+            <span class="font-mono-label text-mono-label uppercase tracking-wider text-primary">Funcionamiento resumido</span>
+            <h2 class="font-headline-md text-headline-md text-on-surface">Modelo utilizado</h2>
+          </div>
+        </div>
+        <p class="mb-6 font-body-md text-body-md leading-relaxed text-on-surface-variant">
+          El simulador utiliza un modelo híbrido de <strong class="text-on-surface">autómatas celulares</strong> y
+          <strong class="text-on-surface">método de Monte Carlo</strong>. La cuadrícula evoluciona por ciclos y, en cada
+          uno, se calcula la posibilidad de que una celda vecina se encienda según la vegetación, el viento, la humedad,
+          la temperatura y la pendiente del terreno.
+        </p>
+
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <div class="rounded-lg border border-outline-variant/50 bg-surface-container-low p-4">
+            <span class="mb-3 flex h-9 w-9 items-center justify-center rounded-full bg-primary text-sm font-bold text-on-primary">1</span>
+            <h3 class="mb-2 font-headline-sm text-headline-sm text-on-surface">Representación</h3>
+            <p class="font-body-sm text-body-sm leading-relaxed text-on-surface-variant">
+              El terreno se divide en celdas con vegetación, elevación y un estado de fuego determinado.
+            </p>
+          </div>
+          <div class="rounded-lg border border-outline-variant/50 bg-surface-container-low p-4">
+            <span class="mb-3 flex h-9 w-9 items-center justify-center rounded-full bg-primary text-sm font-bold text-on-primary">2</span>
+            <h3 class="mb-2 font-headline-sm text-headline-sm text-on-surface">Probabilidad</h3>
+            <p class="font-body-sm text-body-sm leading-relaxed text-on-surface-variant">
+              Las condiciones configuradas modifican la probabilidad de ignición de las celdas cercanas.
+            </p>
+          </div>
+          <div class="rounded-lg border border-outline-variant/50 bg-surface-container-low p-4">
+            <span class="mb-3 flex h-9 w-9 items-center justify-center rounded-full bg-primary text-sm font-bold text-on-primary">3</span>
+            <h3 class="mb-2 font-headline-sm text-headline-sm text-on-surface">Evolución</h3>
+            <p class="font-body-sm text-body-sm leading-relaxed text-on-surface-variant">
+              En cada ciclo, las celdas pueden permanecer intactas, comenzar a arder o convertirse en terreno quemado.
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Alcance y limitaciones -->
+      <article class="rounded-xl border border-outline-variant bg-inverse-surface p-panel-padding text-inverse-on-surface md:col-span-12">
+        <div class="mb-7 flex items-center gap-3">
+          <span class="material-symbols-outlined rounded-lg bg-white/10 p-2 text-primary-fixed" aria-hidden="true">fact_check</span>
+          <h2 class="font-headline-md text-headline-md">Alcance y limitaciones</h2>
+        </div>
+
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+          <div class="rounded-xl border border-white/10 bg-white/5 p-5">
+            <div class="mb-4 flex items-center gap-2">
+              <span class="material-symbols-outlined text-primary-fixed" aria-hidden="true">check_circle</span>
+              <h3 class="font-headline-sm text-headline-sm">Alcance educativo</h3>
             </div>
-            <ul class="space-y-4">
-              <li class="flex gap-3">
-                <span class="material-symbols-outlined text-secondary text-[20px]">school</span>
-                <p class="text-body-sm font-body-sm text-on-secondary-container">
-                  <strong class="block">Educación</strong> Fomentar la comprensión de los factores que influyen en la ignición y propagación.
-                </p>
-              </li>
-              <li class="flex gap-3">
-                <span class="material-symbols-outlined text-secondary text-[20px]">health_and_safety</span>
-                <p class="text-body-sm font-body-sm text-on-secondary-container">
-                  <strong class="block">Prevención</strong> Identificar zonas críticas y comportamientos de riesgo antes de que ocurran.
-                </p>
-              </li>
-              <li class="flex gap-3">
-                <span class="material-symbols-outlined text-secondary text-[20px]">science</span>
-                <p class="text-body-sm font-body-sm text-on-secondary-container">
-                  <strong class="block">Rigor Científico</strong> Mantener estándares técnicos elevados en cada parámetro de simulación.
-                </p>
-              </li>
-            </ul>
+            <p class="font-body-md text-body-md leading-relaxed opacity-90">
+              Permite construir escenarios, modificar variables, observar tendencias y comparar cómo distintas
+              condiciones afectan el área alcanzada, el fuego activo y el estado general del incendio.
+            </p>
           </div>
-          <div class="mt-6 pt-6 border-t border-on-secondary-container/10">
-            <p class="text-label-md font-label-md text-on-secondary-container/70">V1.2 Institutional Edition</p>
-          </div>
-        </div>
-      </div>
 
-      <!-- Equipo -->
-      <div class="md:col-span-12 bg-surface-container-high border border-outline-variant p-panel-padding rounded-xl">
-        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-8">
-          <div>
-            <h2 class="text-headline-md font-headline-md text-on-surface">Equipo de Desarrollo</h2>
-            <p class="text-body-sm font-body-sm text-on-surface-variant">Expertos dedicados a la resiliencia ambiental.</p>
-          </div>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
-          <div class="bg-surface-container-lowest p-6 rounded-lg border border-outline-variant/30">
-            <h3 class="text-headline-sm font-headline-sm text-primary mb-2">Ingeniería</h3>
-            <p class="text-body-sm font-body-sm text-on-surface-variant">
-              Modelado físico, desarrollo de backend escalable y optimización de algoritmos de malla.
-            </p>
-          </div>
-          <div class="bg-surface-container-lowest p-6 rounded-lg border border-outline-variant/30">
-            <h3 class="text-headline-sm font-headline-sm text-primary mb-2">Diseño UI/UX</h3>
-            <p class="text-body-sm font-body-sm text-on-surface-variant">
-              Visualización de datos complejos y creación de interfaces intuitivas para el control de parámetros.
-            </p>
-          </div>
-          <div class="bg-surface-container-lowest p-6 rounded-lg border border-outline-variant/30">
-            <h3 class="text-headline-sm font-headline-sm text-primary mb-2">Científicos</h3>
-            <p class="text-body-sm font-body-sm text-on-surface-variant">
-              Validación de datos de campo, ecología del fuego y análisis de impacto ambiental forestal.
+          <div class="rounded-xl border border-white/10 bg-white/5 p-5">
+            <div class="mb-4 flex items-center gap-2">
+              <span class="material-symbols-outlined text-primary-fixed" aria-hidden="true">warning</span>
+              <h3 class="font-headline-sm text-headline-sm">Limitaciones del modelo</h3>
+            </div>
+            <p class="font-body-md text-body-md leading-relaxed opacity-90">
+              Sus resultados son aproximaciones con fines académicos. FireForestSim no reemplaza datos meteorológicos
+              reales, estudios de campo ni sistemas especializados de predicción y gestión de emergencias forestales.
             </p>
           </div>
         </div>
-      </div>
+      </article>
     </section>
 
-    <!-- CTA -->
-    <section class="mt-20 px-margin-page max-w-4xl mx-auto text-center bg-inverse-surface text-inverse-on-surface p-12 rounded-3xl relative overflow-hidden">
+    <!-- CTA conservado -->
+    <section class="relative mx-auto mt-20 max-w-4xl overflow-hidden rounded-3xl bg-inverse-surface p-12 px-margin-page text-center text-inverse-on-surface">
       <div class="relative z-10">
-        <h2 class="text-headline-lg font-headline-lg mb-4">¿Listo para probar el simulador?</h2>
-        <p class="text-body-md font-body-md mb-8 opacity-90">
+        <h2 class="mb-4 font-headline-lg text-headline-lg">¿Listo para probar el simulador?</h2>
+        <p class="mb-8 font-body-md text-body-md opacity-90">
           Experimente con diferentes configuraciones de terreno y condiciones climáticas en tiempo real.
         </p>
-        <div class="flex flex-col sm:flex-row gap-4 justify-center">
-          <a href="/simulador" class="bg-primary text-on-primary px-8 py-3 rounded-full font-bold hover:bg-primary-container transition-colors shadow-lg">
+        <div class="flex flex-col justify-center gap-4 sm:flex-row">
+          <a href="/simulador" class="rounded-full bg-primary px-8 py-3 font-bold text-on-primary shadow-lg transition-colors hover:bg-primary-container">
             Abrir Simulador
           </a>
-          <a href="/ayuda" class="border border-inverse-on-surface text-inverse-on-surface px-8 py-3 rounded-full font-bold hover:bg-inverse-on-surface hover:text-inverse-surface transition-colors">
+          <a href="/ayuda" class="rounded-full border border-inverse-on-surface px-8 py-3 font-bold text-inverse-on-surface transition-colors hover:bg-inverse-on-surface hover:text-inverse-surface">
             Documentación Técnica
           </a>
         </div>
       </div>
-      <div class="absolute -right-20 -bottom-20 w-64 h-64 bg-primary/20 rounded-full blur-3xl"></div>
-      <div class="absolute -left-20 -top-20 w-64 h-64 bg-secondary/10 rounded-full blur-3xl"></div>
+      <div class="absolute -bottom-20 -right-20 h-64 w-64 rounded-full bg-primary/20 blur-3xl"></div>
+      <div class="absolute -left-20 -top-20 h-64 w-64 rounded-full bg-secondary/10 blur-3xl"></div>
     </section>
   </main>
 </Layout>
