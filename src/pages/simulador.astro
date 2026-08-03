@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 ---
 
-<Layout title="Simulador" active="simulador" bodyClass="!min-h-screen">
+<Layout title="Simulador" active="simulador" bodyClass="!min-h-screen flex flex-col">
   <div class="flex flex-1 min-w-0 lg:h-[calc(100vh-72px)] lg:overflow-hidden">
     <button
       id="controls-overlay"
@@ -12,11 +12,14 @@ import Layout from '../layouts/Layout.astro';
     ></button>
 
     <!-- SideNavBar / Simulation Controls -->
+
     <aside
       id="simulation-controls"
       aria-hidden="true"
-      class="simulation-controls fixed inset-y-0 left-0 z-[70] flex w-[calc(100vw-2rem)] max-w-[22rem] flex-col overflow-y-auto bg-surface-container-low p-panel-padding shadow-2xl lg:sticky lg:top-[72px] lg:z-20 lg:h-[calc(100vh-72px)] lg:w-80 lg:shrink-0 lg:border-r lg:border-outline-variant lg:shadow-none"
+      class="flex flex-col w-full max-w-[22rem] bg-surface-container-low p-panel-padding shadow-2xl
+             lg:sticky lg:top-0 lg:z-20 lg:h-full lg:w-80 lg:shrink-0 lg:border-r lg:border-outline-variant lg:shadow-none"
     >
+    
       <div class="mb-6 flex items-start justify-between gap-4">
         <div>
           <h2 class="text-headline-sm font-headline-sm font-black text-primary">Controles de simulación</h2>
@@ -99,12 +102,15 @@ import Layout from '../layouts/Layout.astro';
             </select>
           </div>
 
-          <p class="text-label-md text-on-surface-variant leading-relaxed">
-            El relieve del terreno se genera de forma aleatoria en cada simulación (visible como un sutil
-            sombreado en la cuadrícula) y acelera la propagación del fuego cuesta arriba, según el factor
-            topográfico <span class="font-mono-label">f(Pendiente)</span> del modelo. Puedes esculpirlo con
-            la herramienta "Relieve" en la barra del canvas.
-          </p>
+          <!-- Icono con tooltip -->
+          <div class="relative group inline-block ml-2 cursor-pointer text-body-sm text-primary font-bold">
+            Relieve ?
+            <span class="absolute left-full top-1/2 -translate-y-1/2 ml-2 w-64 p-2 text-xs text-white bg-primary rounded-md opacity-0 group-hover:opacity-100 transition-opacity">
+              El relieve del terreno se genera de forma aleatoria en cada simulación (visible como un sutil 
+              sombreado en la cuadrícula) y acelera la propagación del fuego cuesta arriba, según el factor 
+              topográfico f(Pendiente) del modelo. Puedes esculpirlo con la herramienta "Relieve" en la barra del canvas.
+            </span>
+          </div>
         </div>
 
         <!-- Vegetación -->
@@ -144,10 +150,14 @@ import Layout from '../layouts/Layout.astro';
               class="w-full h-1 bg-surface-container-highest rounded-lg appearance-none cursor-pointer accent-primary"
             />
             <p id="area-label" class="text-label-md font-mono-label text-on-surface-variant">Área representada: --</p>
-            <p class="text-label-md text-on-surface-variant leading-relaxed">
-              Más celdas = más área total representada a la escala elegida (por ejemplo, más km² en
-              escala 1km), y menos celdas = un área más pequeña y detallada.
-            </p>
+            <!-- Icono con tooltip -->
+            <div class="relative group inline-block ml-2 cursor-pointer text-primary font-bold">
+              ?
+              <span class="absolute left-full top-1/2 -translate-y-1/2 ml-2 w-64 p-2 text-xs text-white bg-primary rounded-md opacity-0 group-hover:opacity-100 transition-opacity">
+                Más celdas = más área total representada a la escala elegida (por ejemplo, más km² en
+                escala 1km), y menos celdas = un área más pequeña y detallada.
+              </span>
+            </div>
           </div>
         </div>
         
@@ -184,7 +194,7 @@ import Layout from '../layouts/Layout.astro';
     </aside>
 
     <!-- Main Content Area -->
-    <main class="simulator-main min-w-0 flex-1 overflow-y-auto bg-background p-3 sm:p-5 lg:p-6 xl:p-8">
+    <main class="simulator-main min-w-0 flex-1 bg-background p-3 sm:p-5 lg:p-6 xl:p-8">
       <div class="mx-auto w-full max-w-[90rem]">
         <div class="mb-4 flex w-full items-center justify-between gap-3 rounded-xl border border-outline-variant bg-surface-container-lowest p-3 shadow-sm sm:mb-6 lg:hidden">
           <div class="min-w-0">
@@ -203,108 +213,110 @@ import Layout from '../layouts/Layout.astro';
           </button>
         </div>
         <div class="simulator-workspace grid w-full gap-4 sm:gap-6 xl:grid-cols-[minmax(0,1fr)_15rem] xl:items-start">
-          <section class="min-w-0 space-y-4 sm:space-y-6">
-        <!-- Simulation Canvas Wrapper -->
-        <div class="relative flex w-full flex-col overflow-hidden rounded-xl border border-outline-variant bg-surface-container-lowest shadow-sm">
-          <!-- Toolbar for Canvas -->
-          <div class="flex flex-col gap-3 border-b border-outline-variant bg-surface-container-low px-3 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-4 sm:py-2">
-            <div id="mode-buttons" class="grid w-full grid-cols-3 gap-1 sm:flex sm:w-auto sm:flex-wrap sm:items-center sm:gap-3">
-              <button data-mode="plant" class="mode-btn flex min-h-10 items-center justify-center gap-1 rounded-lg px-2 text-label-md font-label-md text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-primary sm:justify-start">
-                <span class="material-symbols-outlined text-[18px]">brush</span>
-                Plantar
-              </button>
-              <button data-mode="ignite" class="mode-btn flex min-h-10 items-center justify-center gap-1 rounded-lg bg-primary-fixed px-2 text-label-md font-label-md font-bold text-primary sm:justify-start">
-                <span class="material-symbols-outlined text-[18px]">local_fire_department</span>
-                Ignición
-              </button>
-              <button data-mode="relieve" class="mode-btn flex min-h-10 items-center justify-center gap-1 rounded-lg px-2 text-label-md font-label-md text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-primary sm:justify-start">
-                <span class="material-symbols-outlined text-[18px]">terrain</span>
-                Relieve
-              </button>
-              <div id="terrain-direction-buttons" class="col-span-3 hidden items-center justify-center gap-2 rounded-lg border border-outline-variant p-1 sm:ml-1 sm:border-y-0 sm:border-r-0 sm:pl-3">
-                <button data-terrain-dir="up" class="terrain-dir-btn bg-primary text-on-primary w-7 h-7 rounded flex items-center justify-center" title="Elevar terreno">
-                  <span class="material-symbols-outlined text-[16px]">arrow_upward</span>
-                </button>
-                <button data-terrain-dir="down" class="terrain-dir-btn text-on-surface-variant w-7 h-7 rounded flex items-center justify-center" title="Bajar terreno">
-                  <span class="material-symbols-outlined text-[16px]">arrow_downward</span>
-                </button>
-              </div>
-            </div>
-            <div class="flex min-h-10 w-full items-center justify-between gap-2 rounded-lg bg-surface-container-lowest px-3 sm:w-auto sm:bg-transparent sm:px-0">
-              <span class="material-symbols-outlined text-on-surface-variant text-[18px]">brush</span>
-              <span class="text-label-md font-label-md text-on-surface-variant">Pincel:</span>
-              <input
-                id="brush-size"
-                type="range"
-                min="1"
-                max="8"
-                value="2"
-                title="Tamaño del pincel"
-                class="h-1 min-w-0 flex-1 appearance-none rounded-lg bg-surface-container-highest accent-primary sm:w-20 sm:flex-none"
-              />
-              <span id="brush-size-value" class="text-label-md font-mono-label text-primary w-4 text-center">2</span>
-            </div>
-          </div>
-
-          <!-- The Grid Canvas -->
-          <div id="canvas-stage" class="grid-canvas relative aspect-square w-full cursor-crosshair overflow-hidden">
-            <canvas id="sim-canvas" class="absolute inset-0 h-full w-full touch-none"></canvas>
-          </div>
-
-          <!-- Bottom Status Bar for Canvas -->
-          <div class="flex flex-col gap-2 border-t border-outline-variant bg-surface-container-low px-3 py-3 sm:grid sm:grid-cols-[minmax(0,1fr)_10.5rem] sm:items-center sm:px-4 sm:py-2">
-            <div class="min-w-0 flex flex-wrap items-center gap-x-4 gap-y-2">
-              <div class="flex min-h-10 w-full items-center justify-between gap-2 rounded-lg bg-surface-container-lowest px-3 sm:w-auto sm:bg-transparent sm:px-0">
-                <span class="text-label-md font-mono-label text-on-surface-variant">Escala:</span>
-                <div id="scale-buttons" class="flex border border-outline-variant rounded overflow-hidden">
-                  <button data-scale="1" class="scale-btn px-2 py-1 bg-surface-container-lowest text-[10px] font-bold border-r border-outline-variant">1m</button>
-                  <button data-scale="10" class="scale-btn px-2 py-1 bg-primary text-on-primary text-[10px] font-bold border-r border-outline-variant">10m</button>
-                  <button data-scale="100" class="scale-btn px-2 py-1 bg-surface-container-lowest text-[10px] font-bold border-r border-outline-variant">100m</button>
-                  <button data-scale="1000" class="scale-btn px-2 py-1 bg-surface-container-lowest text-[10px] font-bold">1km</button>
+        <section class="min-w-0 space-y-4 sm:space-y-6">
+          <!-- Simulation Canvas Wrapper -->
+          <div class="flex items-center justify-center">
+            <div class="relative flex w-full max-w-[90vh] h-[85vh] max-h-[85vh] aspect-square flex-col overflow-hidden rounded-xl border border-outline-variant bg-surface-container-lowest shadow-sm">
+              <!-- Toolbar for Canvas -->
+              <div class="flex flex-col gap-3 border-b border-outline-variant bg-surface-container-low px-3 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-4 sm:py-2">
+                <div id="mode-buttons" class="grid w-full grid-cols-3 gap-1 sm:flex sm:w-auto sm:flex-wrap sm:items-center sm:gap-3">
+                  <button data-mode="plant" class="mode-btn flex min-h-10 items-center justify-center gap-1 rounded-lg px-2 text-label-md font-label-md text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-primary sm:justify-start">
+                    <span class="material-symbols-outlined text-[18px]">brush</span>
+                    Plantar
+                  </button>
+                  <button data-mode="ignite" class="mode-btn flex min-h-10 items-center justify-center gap-1 rounded-lg bg-primary-fixed px-2 text-label-md font-label-md font-bold text-primary sm:justify-start">
+                    <span class="material-symbols-outlined text-[18px]">local_fire_department</span>
+                    Ignición
+                  </button>
+                  <button data-mode="relieve" class="mode-btn flex min-h-10 items-center justify-center gap-1 rounded-lg px-2 text-label-md font-label-md text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-primary sm:justify-start">
+                    <span class="material-symbols-outlined text-[18px]">terrain</span>
+                    Relieve
+                  </button>
+                  <div id="terrain-direction-buttons" class="col-span-3 hidden items-center justify-center gap-2 rounded-lg border border-outline-variant p-1 sm:ml-1 sm:border-y-0 sm:border-r-0 sm:pl-3">
+                    <button data-terrain-dir="up" class="terrain-dir-btn bg-primary text-on-primary w-7 h-7 rounded flex items-center justify-center" title="Elevar terreno">
+                      <span class="material-symbols-outlined text-[16px]">arrow_upward</span>
+                    </button>
+                    <button data-terrain-dir="down" class="terrain-dir-btn text-on-surface-variant w-7 h-7 rounded flex items-center justify-center" title="Bajar terreno">
+                      <span class="material-symbols-outlined text-[16px]">arrow_downward</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="flex min-h-10 w-full items-center justify-between gap-2 rounded-lg bg-surface-container-lowest px-3 sm:w-auto sm:bg-transparent sm:px-0">
+                  <span class="material-symbols-outlined text-on-surface-variant text-[18px]">brush</span>
+                  <span class="text-label-md font-label-md text-on-surface-variant">Pincel:</span>
+                  <input
+                    id="brush-size"
+                    type="range"
+                    min="1"
+                    max="8"
+                    value="2"
+                    title="Tamaño del pincel"
+                    class="h-1 min-w-0 flex-1 appearance-none rounded-lg bg-surface-container-highest accent-primary sm:w-20 sm:flex-none"
+                  />
+                  <span id="brush-size-value" class="text-label-md font-mono-label text-primary w-4 text-center">2</span>
                 </div>
               </div>
 
-              <!-- Area representada en el canvas  -->
-              <div class="flex min-h-10 w-full items-center justify-between gap-2 rounded-lg bg-surface-container-lowest px-3 sm:w-auto sm:bg-transparent sm:px-0">
-                <span class="text-label-md font-mono-label text-on-surface-variant">Área:</span>
-                <span id="area-label-canvas" class="text-label-md font-mono-label text-primary">--</span>
+              <!-- The Grid Canvas -->
+              <div id="canvas-stage" class="grid-canvas relative aspect-square w-full max-h-full mx-auto cursor-crosshair overflow-hidden">
+                <canvas id="sim-canvas" class="absolute inset-0 h-full w-full touch-none"></canvas>
+              </div>
+
+              <!-- Bottom Status Bar for Canvas -->
+              <div class="flex flex-col gap-2 border-t border-outline-variant bg-surface-container-low px-3 py-3 sm:grid sm:grid-cols-[minmax(0,1fr)_10.5rem] sm:items-center sm:px-4 sm:py-2">
+                <div class="min-w-0 flex flex-wrap items-center gap-x-4 gap-y-2">
+                  <div class="flex min-h-10 w-full items-center justify-between gap-2 rounded-lg bg-surface-container-lowest px-3 sm:w-auto sm:bg-transparent sm:px-0">
+                    <span class="text-label-md font-mono-label text-on-surface-variant">Escala:</span>
+                    <div id="scale-buttons" class="flex border border-outline-variant rounded overflow-hidden">
+                      <button data-scale="1" class="scale-btn px-2 py-1 bg-surface-container-lowest text-[10px] font-bold border-r border-outline-variant">1m</button>
+                      <button data-scale="10" class="scale-btn px-2 py-1 bg-primary text-on-primary text-[10px] font-bold border-r border-outline-variant">10m</button>
+                      <button data-scale="100" class="scale-btn px-2 py-1 bg-surface-container-lowest text-[10px] font-bold border-r border-outline-variant">100m</button>
+                      <button data-scale="1000" class="scale-btn px-2 py-1 bg-surface-container-lowest text-[10px] font-bold">1km</button>
+                    </div>
+                  </div>
+
+                  <!-- Area representada en el canvas  -->
+                  <div class="flex min-h-10 w-full items-center justify-between gap-2 rounded-lg bg-surface-container-lowest px-3 sm:w-auto sm:bg-transparent sm:px-0">
+                    <span class="text-label-md font-mono-label text-on-surface-variant">Área:</span>
+                    <span id="area-label-canvas" class="text-label-md font-mono-label text-primary">--</span>
+                  </div>
+                </div>
+                <div id="stat-coord" class="w-full whitespace-nowrap text-center text-label-md font-mono-label text-on-surface-variant sm:w-[10.5rem] sm:justify-self-end sm:text-right">CELDA: [--, --]</div>
+              </div>     
+            </div>
+          </div>
+
+          <!-- Simulation Stats / Cards -->
+          <div class="grid w-full grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-3 xl:gap-6">
+            <div class="bg-surface-container-low p-4 rounded-xl border border-outline-variant flex items-center gap-4">
+              <div class="w-12 h-12 rounded-lg bg-primary-fixed flex items-center justify-center text-primary">
+                <span class="material-symbols-outlined">local_fire_department</span>
+              </div>
+              <div>
+                <p class="text-label-md font-label-md text-on-surface-variant">Fuego Activo</p>
+                <p id="stat-fire-ha" class="text-headline-sm font-headline-sm text-primary">0.00 Ha</p>
               </div>
             </div>
-            <div id="stat-coord" class="w-full whitespace-nowrap text-center text-label-md font-mono-label text-on-surface-variant sm:w-[10.5rem] sm:justify-self-end sm:text-right">CELDA: [--, --]</div>
-          </div>     
-        </div>
-
-        <!-- Simulation Stats / Cards -->
-        <div class="grid w-full grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-3 xl:gap-6">
-          <div class="bg-surface-container-low p-4 rounded-xl border border-outline-variant flex items-center gap-4">
-            <div class="w-12 h-12 rounded-lg bg-primary-fixed flex items-center justify-center text-primary">
-              <span class="material-symbols-outlined">local_fire_department</span>
+            <div class="bg-surface-container-low p-4 rounded-xl border border-outline-variant flex items-center gap-4">
+              <div class="w-12 h-12 rounded-lg bg-secondary-fixed flex items-center justify-center text-secondary">
+                <span class="material-symbols-outlined">forest</span>
+              </div>
+              <div>
+                <p class="text-label-md font-label-md text-on-surface-variant">Biodiversidad en Riesgo</p>
+                <p id="stat-biodiversity" class="text-headline-sm font-headline-sm text-secondary">Baja</p>
+              </div>
             </div>
-            <div>
-              <p class="text-label-md font-label-md text-on-surface-variant">Fuego Activo</p>
-              <p id="stat-fire-ha" class="text-headline-sm font-headline-sm text-primary">0.00 Ha</p>
-            </div>
-          </div>
-          <div class="bg-surface-container-low p-4 rounded-xl border border-outline-variant flex items-center gap-4">
-            <div class="w-12 h-12 rounded-lg bg-secondary-fixed flex items-center justify-center text-secondary">
-              <span class="material-symbols-outlined">forest</span>
-            </div>
-            <div>
-              <p class="text-label-md font-label-md text-on-surface-variant">Biodiversidad en Riesgo</p>
-              <p id="stat-biodiversity" class="text-headline-sm font-headline-sm text-secondary">Baja</p>
+            <div class="flex items-center gap-4 rounded-xl border border-outline-variant bg-surface-container-low p-4 sm:col-span-2 xl:col-span-1">
+              <div class="w-12 h-12 rounded-lg bg-tertiary-fixed flex items-center justify-center text-tertiary">
+                <span class="material-symbols-outlined">air</span>
+              </div>
+              <div>
+                <p class="text-label-md font-label-md text-on-surface-variant">Viento Actual</p>
+                <p id="stat-wind" class="text-headline-sm font-headline-sm text-on-surface">15 km/h NE</p>
+              </div>
             </div>
           </div>
-          <div class="flex items-center gap-4 rounded-xl border border-outline-variant bg-surface-container-low p-4 sm:col-span-2 xl:col-span-1">
-            <div class="w-12 h-12 rounded-lg bg-tertiary-fixed flex items-center justify-center text-tertiary">
-              <span class="material-symbols-outlined">air</span>
-            </div>
-            <div>
-              <p class="text-label-md font-label-md text-on-surface-variant">Viento Actual</p>
-              <p id="stat-wind" class="text-headline-sm font-headline-sm text-on-surface">15 km/h NE</p>
-            </div>
-          </div>
-        </div>
-          </section>
+        </section>
 
           <!-- Dynamic simulation outputs -->
           <aside class="dynamic-results-panel rounded-xl border border-outline-variant bg-surface-container-lowest p-3 shadow-sm sm:p-4 xl:sticky xl:top-0 xl:self-start" aria-labelledby="dynamic-results-title">
