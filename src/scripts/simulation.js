@@ -21,6 +21,36 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!canvas) return; // Seguridad: si esta página no tiene canvas, no hacer nada.
   const ctx = canvas.getContext('2d');
 
+  // --- Panel de controles responsive ---------------------------------------
+  const controlsPanel = document.getElementById('simulation-controls');
+  const controlsOverlay = document.getElementById('controls-overlay');
+  const openControlsBtn = document.getElementById('btn-open-controls');
+  const closeControlsBtn = document.getElementById('btn-close-controls');
+  const desktopMedia = window.matchMedia('(min-width: 1024px)');
+
+  function setControlsOpen(open) {
+    const isDesktop = desktopMedia.matches;
+    controlsPanel?.classList.toggle('is-open', open && !isDesktop);
+    controlsOverlay?.classList.toggle('hidden', !open || isDesktop);
+    document.body.classList.toggle('simulation-drawer-open', open && !isDesktop);
+    openControlsBtn?.setAttribute('aria-expanded', String(open && !isDesktop));
+    controlsPanel?.setAttribute('aria-hidden', String(!isDesktop && !open));
+    if (controlsPanel) controlsPanel.inert = !isDesktop && !open;
+  }
+
+  openControlsBtn?.addEventListener('click', () => setControlsOpen(true));
+  closeControlsBtn?.addEventListener('click', () => setControlsOpen(false));
+  controlsOverlay?.addEventListener('click', () => setControlsOpen(false));
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') setControlsOpen(false);
+  });
+  if (desktopMedia.addEventListener) {
+    desktopMedia.addEventListener('change', () => setControlsOpen(false));
+  } else {
+    desktopMedia.addListener(() => setControlsOpen(false));
+  }
+  setControlsOpen(false);
+
   // --- Configuración de la cuadrícula -------------------------------------
   // La "escala" (1m / 10m / 100m / 1km) define cuántos metros representa
   // cada celda del Autómata Celular. Estos son los valores POR DEFECTO de
@@ -80,7 +110,20 @@ document.addEventListener('DOMContentLoaded', () => {
     paused: false,
     isDrawing: false,
     intervalId: null,
+    cycleCount: 0,
+    previousBurningCount: 0,
+    lastStatsCycle: -1,
+    fireTrend: 'stable',
+    hasIgnited: false,
   };
+
+  function resetSimulationProgress() {
+    state.cycleCount = 0;
+    state.previousBurningCount = 0;
+    state.lastStatsCycle = -1;
+    state.fireTrend = 'stable';
+    state.hasIgnited = false;
+  }
 
   // --- Utilidades de la cuadrícula ----------------------------------------
   function idx(row, col) {
@@ -178,6 +221,7 @@ document.addEventListener('DOMContentLoaded', () => {
     stopLoop();
     state.running = false;
     state.paused = false;
+    resetSimulationProgress();
     if (pauseBtn) pauseBtn.textContent = 'PAUSAR';
     setDeployLabel('Deploy Simulation');
 
@@ -198,18 +242,35 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // --- Canvas: tamaño responsivo -------------------------------------------
+  const canvasStage = document.getElementById('canvas-stage') || canvas.parentElement;
+  let canvasResizeFrame = 0;
+
   function resizeCanvas() {
-    const wrapper = canvas.parentElement;
-    const size = Math.min(wrapper.clientWidth, wrapper.clientHeight) || wrapper.clientWidth;
-    const dpr = window.devicePixelRatio || 1;
-    canvas.width = Math.max(1, Math.floor(size * dpr));
-    canvas.height = Math.max(1, Math.floor(size * dpr));
-    canvas.style.width = '100%';
-    canvas.style.height = '100%';
-    draw();
+    if (!canvasStage) return;
+
+    // Agrupa notificaciones consecutivas del ResizeObserver. En niveles de
+    // zoom fraccionarios, el navegador puede reportar diferencias inferiores
+    // a un píxel durante el reflujo de otros elementos de la interfaz.
+    cancelAnimationFrame(canvasResizeFrame);
+    canvasResizeFrame = requestAnimationFrame(() => {
+      const rect = canvasStage.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const nextWidth = Math.max(1, Math.round(rect.width * dpr));
+      const nextHeight = Math.max(1, Math.round(rect.height * dpr));
+
+      if (canvas.width === nextWidth && canvas.height === nextHeight) return;
+
+      canvas.width = nextWidth;
+      canvas.height = nextHeight;
+      draw();
+    });
   }
 
-  window.addEventListener('resize', resizeCanvas);
+  if ('ResizeObserver' in window && canvasStage) {
+    const canvasResizeObserver = new ResizeObserver(resizeCanvas);
+    canvasResizeObserver.observe(canvasStage);
+  }
+  window.addEventListener('resize', resizeCanvas, { passive: true });
 
   // --- Dibujo ---------------------------------------------------------------
   function draw() {
@@ -315,6 +376,7 @@ document.addEventListener('DOMContentLoaded', () => {
   ];
 
   function tick() {
+    state.cycleCount += 1;
     const toIgnite = [];
     const toBurnOut = [];
 
@@ -359,15 +421,17 @@ document.addEventListener('DOMContentLoaded', () => {
       state.grid[i].cellState = STATE_BURNT;
     }
 
-    draw();
-    updateStats();
-
     // Si ya no queda ninguna celda ardiendo, detener automáticamente
     const stillBurning = state.grid.some((c) => c.cellState === STATE_BURNING);
     if (!stillBurning && state.running) {
       stopLoop();
+      state.running = false;
+      state.paused = false;
       setDeployLabel('Deploy Simulation');
     }
+
+    draw();
+    updateStats();
   }
 
   // --- Control del bucle de simulación ---------------------------------------
@@ -391,6 +455,104 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // --- Estadísticas -----------------------------------------------------------
+  function formatMetricArea(cellCount) {
+    const areaM2 = cellCount * state.scaleMeters * state.scaleMeters;
+    if (areaM2 >= 1e6) return `${(areaM2 / 1e6).toFixed(2)} km²`;
+    if (areaM2 >= 1e4) return `${(areaM2 / 1e4).toFixed(2)} ha`;
+    return `${Math.round(areaM2).toLocaleString('es-HN')} m²`;
+  }
+
+  function formatPercent(ratio) {
+    const safePercent = Math.min(100, Math.max(0, ratio * 100));
+    const decimals = safePercent > 0 && safePercent < 10 ? 1 : 0;
+    return `${safePercent.toFixed(decimals)}%`;
+  }
+
+  function setMetricText(id, value) {
+    const element = document.getElementById(id);
+    if (element) element.textContent = value;
+  }
+
+  function getFireStatus({ burning, affectedCells, affectedRatio, burningRatio }) {
+    if (affectedCells === 0) {
+      return {
+        label: 'Sin iniciar',
+        detail: 'Coloca un punto de ignición',
+        valueClass: 'text-on-surface-variant',
+        iconClass: 'bg-surface-container-high text-on-surface-variant',
+        icon: 'radio_button_unchecked',
+      };
+    }
+
+    if (state.paused && burning > 0) {
+      return {
+        label: 'Pausado',
+        detail: 'La propagación está detenida',
+        valueClass: 'text-tertiary',
+        iconClass: 'bg-tertiary-fixed text-tertiary',
+        icon: 'pause_circle',
+      };
+    }
+
+    if (burning === 0) {
+      return {
+        label: 'Extinguido',
+        detail: `Finalizó en el ciclo ${state.cycleCount}`,
+        valueClass: 'text-secondary',
+        iconClass: 'bg-secondary-fixed text-secondary',
+        icon: 'check_circle',
+      };
+    }
+
+    if (!state.running) {
+      return {
+        label: 'Preparado',
+        detail: 'Presiona iniciar simulación',
+        valueClass: 'text-primary',
+        iconClass: 'bg-primary-fixed text-primary',
+        icon: 'play_circle',
+      };
+    }
+
+    if (affectedRatio >= 0.5 || burningRatio >= 0.18) {
+      return {
+        label: 'Crítico',
+        detail: 'Alta proporción del terreno comprometida',
+        valueClass: 'text-error',
+        iconClass: 'bg-error-container text-error',
+        icon: 'warning',
+      };
+    }
+
+    if (state.fireTrend === 'growing') {
+      return {
+        label: 'En expansión',
+        detail: 'Aumentaron las celdas con fuego activo',
+        valueClass: 'text-error',
+        iconClass: 'bg-error-container text-error',
+        icon: 'trending_up',
+      };
+    }
+
+    if (state.fireTrend === 'shrinking') {
+      return {
+        label: 'Disminuyendo',
+        detail: 'El fuego activo se está reduciendo',
+        valueClass: 'text-secondary',
+        iconClass: 'bg-secondary-fixed text-secondary',
+        icon: 'trending_down',
+      };
+    }
+
+    return {
+      label: 'Estable',
+      detail: 'El fuego activo mantiene un nivel similar',
+      valueClass: 'text-primary',
+      iconClass: 'bg-primary-fixed text-primary',
+      icon: 'trending_flat',
+    };
+  }
+
   function updateStats() {
     let burning = 0;
     let burnt = 0;
@@ -400,6 +562,26 @@ document.addEventListener('DOMContentLoaded', () => {
       if (cell.veg !== 'empty') vegetated++;
       if (cell.cellState === STATE_BURNING) burning++;
       if (cell.cellState === STATE_BURNT) burnt++;
+    }
+
+    const totalCells = state.grid.length;
+    const affectedCells = burning + burnt;
+    const unaffectedCells = Math.max(0, totalCells - affectedCells);
+    const affectedRatioTotal = totalCells > 0 ? affectedCells / totalCells : 0;
+    const unaffectedRatio = totalCells > 0 ? unaffectedCells / totalCells : 0;
+    const burningRatio = totalCells > 0 ? burning / totalCells : 0;
+
+    if (affectedCells > 0) state.hasIgnited = true;
+
+    if (state.lastStatsCycle !== state.cycleCount) {
+      const difference = burning - state.previousBurningCount;
+      const trendThreshold = Math.max(1, Math.ceil(state.previousBurningCount * 0.05));
+      if (difference >= trendThreshold) state.fireTrend = 'growing';
+      else if (difference <= -trendThreshold) state.fireTrend = 'shrinking';
+      else state.fireTrend = 'stable';
+
+      state.previousBurningCount = burning;
+      state.lastStatsCycle = state.cycleCount;
     }
 
     const cellAreaM2 = state.scaleMeters * state.scaleMeters;
@@ -425,6 +607,33 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const windEl = document.getElementById('stat-wind');
     if (windEl) windEl.textContent = `${state.windSpeed} km/h ${state.windDirection}`;
+
+    setMetricText('metric-affected-area', formatMetricArea(affectedCells));
+    setMetricText('metric-affected-detail', `${formatPercent(affectedRatioTotal)} del terreno · ${affectedCells.toLocaleString('es-HN')} celdas`);
+    setMetricText('metric-unaffected-area', formatMetricArea(unaffectedCells));
+    setMetricText('metric-unaffected-detail', `${formatPercent(unaffectedRatio)} del terreno · ${unaffectedCells.toLocaleString('es-HN')} celdas`);
+    setMetricText('metric-burning-area', formatMetricArea(burning));
+    setMetricText('metric-burning-detail', `${burning.toLocaleString('es-HN')} ${burning === 1 ? 'celda activa' : 'celdas activas'}`);
+
+    const fireStatus = getFireStatus({
+      burning,
+      affectedCells,
+      affectedRatio: affectedRatioTotal,
+      burningRatio,
+    });
+    const statusValue = document.getElementById('metric-fire-status');
+    const statusDetail = document.getElementById('metric-fire-status-detail');
+    const statusIcon = document.getElementById('metric-status-icon');
+    if (statusValue) {
+      statusValue.textContent = fireStatus.label;
+      statusValue.className = `dynamic-result-card__value ${fireStatus.valueClass}`;
+    }
+    if (statusDetail) statusDetail.textContent = fireStatus.detail;
+    if (statusIcon) {
+      statusIcon.className = `dynamic-result-card__icon ${fireStatus.iconClass}`;
+      const symbol = statusIcon.querySelector('.material-symbols-outlined');
+      if (symbol) symbol.textContent = fireStatus.icon;
+    }
   }
 
   // --- Interacción con el panel de controles ----------------------------------
@@ -558,6 +767,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const active = btn.dataset.mode === mode;
       btn.classList.toggle('text-primary', active);
       btn.classList.toggle('font-bold', active);
+      btn.classList.toggle('bg-primary-fixed', active);
       btn.classList.toggle('text-on-surface-variant', !active);
     });
     if (terrainDirWrapper) {
@@ -580,6 +790,8 @@ document.addEventListener('DOMContentLoaded', () => {
     state.paused = false;
     startLoop();
     setDeployLabel('Simulando…');
+    setControlsOpen(false);
+    updateStats();
   });
 
   const pauseBtn = document.getElementById('btn-pause');
@@ -596,6 +808,7 @@ document.addEventListener('DOMContentLoaded', () => {
       pauseBtn.textContent = 'REANUDAR';
       setDeployLabel('Pausado');
     }
+    updateStats();
   });
 
   const resetBtn = document.getElementById('btn-reset');
@@ -603,6 +816,7 @@ document.addEventListener('DOMContentLoaded', () => {
     stopLoop();
     state.running = false;
     state.paused = false;
+    resetSimulationProgress();
     state.grid = createInitialGrid(state.gridCols, state.gridRows);
     if (pauseBtn) pauseBtn.textContent = 'PAUSAR';
     setDeployLabel('Deploy Simulation');
@@ -659,26 +873,52 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   const coordEl = document.getElementById('stat-coord');
+  let lastCoordLabel = 'CELDA: [--, --]';
 
-  canvas.addEventListener('mousedown', (evt) => {
+  // Pointer Events permite usar la cuadrícula tanto con ratón como con tacto
+  // y lápiz, manteniendo el mismo cálculo de coordenadas en todos los equipos.
+  canvas.addEventListener('pointerdown', (evt) => {
+    if (evt.pointerType === 'mouse' && evt.button !== 0) return;
     const c = cellFromEvent(evt);
     if (!c) return;
+
+    evt.preventDefault();
+    canvas.setPointerCapture?.(evt.pointerId);
     state.isDrawing = true;
     applyToolAt(c.row, c.col);
   });
 
-  canvas.addEventListener('mousemove', (evt) => {
+  canvas.addEventListener('pointermove', (evt) => {
     const c = cellFromEvent(evt);
-    if (coordEl && c) coordEl.textContent = `CELDA: [${c.row}, ${c.col}]`;
-    if (state.isDrawing && c) applyToolAt(c.row, c.col);
+    if (coordEl && c) {
+      const nextCoordLabel = `CELDA: [${c.row}, ${c.col}]`;
+      // Evita modificar el DOM en cada píxel recorrido cuando el puntero
+      // continúa dentro de la misma celda.
+      if (nextCoordLabel !== lastCoordLabel) {
+        coordEl.textContent = nextCoordLabel;
+        lastCoordLabel = nextCoordLabel;
+      }
+    }
+    if (state.isDrawing && c) {
+      evt.preventDefault();
+      applyToolAt(c.row, c.col);
+    }
   });
 
-  window.addEventListener('mouseup', () => {
+  function finishDrawing(evt) {
     state.isDrawing = false;
-  });
+    if (evt?.pointerId !== undefined && canvas.hasPointerCapture?.(evt.pointerId)) {
+      canvas.releasePointerCapture(evt.pointerId);
+    }
+  }
 
-  canvas.addEventListener('mouseleave', () => {
-    if (coordEl) coordEl.textContent = 'CELDA: [--, --]';
+  canvas.addEventListener('pointerup', finishDrawing);
+  canvas.addEventListener('pointercancel', finishDrawing);
+  canvas.addEventListener('pointerleave', () => {
+    if (!state.isDrawing && coordEl && lastCoordLabel !== 'CELDA: [--, --]') {
+      lastCoordLabel = 'CELDA: [--, --]';
+      coordEl.textContent = lastCoordLabel;
+    }
   });
 
   // --- Inicialización ----------------------------------------------------------

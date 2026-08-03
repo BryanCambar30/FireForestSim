@@ -3,12 +3,33 @@ import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout title="Simulador" active="simulador" bodyClass="!min-h-screen">
-  <div class="flex flex-1 overflow-hidden">
+  <div class="flex flex-1 min-w-0 lg:h-[calc(100vh-72px)] lg:overflow-hidden">
+    <button
+      id="controls-overlay"
+      type="button"
+      class="fixed inset-0 z-[60] hidden bg-black/40 lg:hidden"
+      aria-label="Cerrar panel de controles"
+    ></button>
+
     <!-- SideNavBar / Simulation Controls -->
-    <aside class="hidden lg:flex flex-col h-[calc(100vh-72px)] w-80 bg-surface-container-low border-r border-outline-variant p-panel-padding sticky top-[72px] overflow-y-auto">
-      <div class="mb-8">
-        <h2 class="text-headline-sm font-headline-sm font-black text-primary">Simulation Controls</h2>
-        <p class="text-body-sm font-body-sm text-on-surface-variant">V1.2 Institutional</p>
+    <aside
+      id="simulation-controls"
+      aria-hidden="true"
+      class="simulation-controls fixed inset-y-0 left-0 z-[70] flex w-[calc(100vw-2rem)] max-w-[22rem] flex-col overflow-y-auto bg-surface-container-low p-panel-padding shadow-2xl lg:sticky lg:top-[72px] lg:z-20 lg:h-[calc(100vh-72px)] lg:w-80 lg:shrink-0 lg:border-r lg:border-outline-variant lg:shadow-none"
+    >
+      <div class="mb-6 flex items-start justify-between gap-4">
+        <div>
+          <h2 class="text-headline-sm font-headline-sm font-black text-primary">Controles de simulación</h2>
+          <p class="text-body-sm font-body-sm text-on-surface-variant">V1.2 Institutional</p>
+        </div>
+        <button
+          id="btn-close-controls"
+          type="button"
+          class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface-variant lg:hidden"
+          aria-label="Cerrar controles"
+        >
+          <span class="material-symbols-outlined">close</span>
+        </button>
       </div>
 
       <div class="space-y-6 flex-1">
@@ -149,7 +170,7 @@ import Layout from '../layouts/Layout.astro';
       <div class="mt-8 pt-4 border-t border-outline-variant">
         <button id="btn-deploy" class="w-full bg-primary text-on-primary font-bold py-3 rounded-lg flex items-center justify-center gap-2 hover:shadow-lg transition-all active:scale-95 mb-3">
           <span class="material-symbols-outlined">play_arrow</span>
-          <span id="btn-deploy-label">Deploy Simulation</span>
+          <span id="btn-deploy-label">Iniciar Simulación</span>
         </button>
         <div class="flex gap-2">
           <button id="btn-reset" class="flex-1 border border-outline text-on-surface-variant font-bold py-2 rounded-lg hover:bg-surface-container-high transition-colors text-body-sm">
@@ -162,32 +183,45 @@ import Layout from '../layouts/Layout.astro';
       </div>
     </aside>
 
-    <!-- Mobile controls notice -->
-    <div class="lg:hidden fixed bottom-4 left-4 right-4 z-40 bg-surface-container-lowest border border-outline-variant rounded-xl p-3 text-body-sm text-on-surface-variant shadow-lg">
-      Gira tu dispositivo o usa una pantalla más ancha para ver el panel completo de controles.
-    </div>
-
     <!-- Main Content Area -->
-    <main class="flex-1 flex flex-col p-8 bg-background overflow-hidden">
-      <div class="flex-1 flex flex-col items-center justify-center gap-6">
+    <main class="simulator-main min-w-0 flex-1 overflow-y-auto bg-background p-3 sm:p-5 lg:p-6 xl:p-8">
+      <div class="mx-auto w-full max-w-[90rem]">
+        <div class="mb-4 flex w-full items-center justify-between gap-3 rounded-xl border border-outline-variant bg-surface-container-lowest p-3 shadow-sm sm:mb-6 lg:hidden">
+          <div class="min-w-0">
+            <p class="font-bold text-on-surface">Configura el entorno</p>
+            <p class="truncate text-body-sm text-on-surface-variant">Humedad, viento, vegetación y velocidad</p>
+          </div>
+          <button
+            id="btn-open-controls"
+            type="button"
+            class="flex min-h-11 shrink-0 items-center gap-2 rounded-lg bg-primary px-4 py-2 font-bold text-on-primary"
+            aria-controls="simulation-controls"
+            aria-expanded="false"
+          >
+            <span class="material-symbols-outlined text-[20px]">tune</span>
+            Controles
+          </button>
+        </div>
+        <div class="simulator-workspace grid w-full gap-4 sm:gap-6 xl:grid-cols-[minmax(0,1fr)_15rem] xl:items-start">
+          <section class="min-w-0 space-y-4 sm:space-y-6">
         <!-- Simulation Canvas Wrapper -->
-        <div class="relative w-full max-w-4xl aspect-square bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm overflow-hidden flex flex-col">
+        <div class="relative flex w-full flex-col overflow-hidden rounded-xl border border-outline-variant bg-surface-container-lowest shadow-sm">
           <!-- Toolbar for Canvas -->
-          <div class="flex flex-wrap justify-between items-center gap-3 px-4 py-2 bg-surface-container-low border-b border-outline-variant">
-            <div id="mode-buttons" class="flex items-center gap-4">
-              <button data-mode="plant" class="mode-btn flex items-center gap-1 text-label-md font-label-md text-on-surface-variant hover:text-primary transition-colors">
+          <div class="flex flex-col gap-3 border-b border-outline-variant bg-surface-container-low px-3 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-4 sm:py-2">
+            <div id="mode-buttons" class="grid w-full grid-cols-3 gap-1 sm:flex sm:w-auto sm:flex-wrap sm:items-center sm:gap-3">
+              <button data-mode="plant" class="mode-btn flex min-h-10 items-center justify-center gap-1 rounded-lg px-2 text-label-md font-label-md text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-primary sm:justify-start">
                 <span class="material-symbols-outlined text-[18px]">brush</span>
                 Plantar
               </button>
-              <button data-mode="ignite" class="mode-btn flex items-center gap-1 text-label-md font-label-md text-primary font-bold">
+              <button data-mode="ignite" class="mode-btn flex min-h-10 items-center justify-center gap-1 rounded-lg bg-primary-fixed px-2 text-label-md font-label-md font-bold text-primary sm:justify-start">
                 <span class="material-symbols-outlined text-[18px]">local_fire_department</span>
                 Ignición
               </button>
-              <button data-mode="relieve" class="mode-btn flex items-center gap-1 text-label-md font-label-md text-on-surface-variant hover:text-primary transition-colors">
+              <button data-mode="relieve" class="mode-btn flex min-h-10 items-center justify-center gap-1 rounded-lg px-2 text-label-md font-label-md text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-primary sm:justify-start">
                 <span class="material-symbols-outlined text-[18px]">terrain</span>
                 Relieve
               </button>
-              <div id="terrain-direction-buttons" class="hidden items-center gap-1 pl-3 ml-1 border-l border-outline-variant">
+              <div id="terrain-direction-buttons" class="col-span-3 hidden items-center justify-center gap-2 rounded-lg border border-outline-variant p-1 sm:ml-1 sm:border-y-0 sm:border-r-0 sm:pl-3">
                 <button data-terrain-dir="up" class="terrain-dir-btn bg-primary text-on-primary w-7 h-7 rounded flex items-center justify-center" title="Elevar terreno">
                   <span class="material-symbols-outlined text-[16px]">arrow_upward</span>
                 </button>
@@ -196,7 +230,7 @@ import Layout from '../layouts/Layout.astro';
                 </button>
               </div>
             </div>
-            <div class="flex items-center gap-2">
+            <div class="flex min-h-10 w-full items-center justify-between gap-2 rounded-lg bg-surface-container-lowest px-3 sm:w-auto sm:bg-transparent sm:px-0">
               <span class="material-symbols-outlined text-on-surface-variant text-[18px]">brush</span>
               <span class="text-label-md font-label-md text-on-surface-variant">Pincel:</span>
               <input
@@ -206,21 +240,21 @@ import Layout from '../layouts/Layout.astro';
                 max="8"
                 value="2"
                 title="Tamaño del pincel"
-                class="w-20 h-1 bg-surface-container-highest rounded-lg appearance-none cursor-pointer accent-primary"
+                class="h-1 min-w-0 flex-1 appearance-none rounded-lg bg-surface-container-highest accent-primary sm:w-20 sm:flex-none"
               />
               <span id="brush-size-value" class="text-label-md font-mono-label text-primary w-4 text-center">2</span>
             </div>
           </div>
 
           <!-- The Grid Canvas -->
-          <div class="flex-1 grid-canvas relative cursor-crosshair">
-            <canvas id="sim-canvas" class="absolute inset-0 w-full h-full"></canvas>
+          <div id="canvas-stage" class="grid-canvas relative aspect-square w-full cursor-crosshair overflow-hidden">
+            <canvas id="sim-canvas" class="absolute inset-0 h-full w-full touch-none"></canvas>
           </div>
 
           <!-- Bottom Status Bar for Canvas -->
-          <div class="flex justify-between items-center px-4 py-2 bg-surface-container-low border-t border-outline-variant">
-            <div class="flex items-center gap-4">
-              <div class="flex items-center gap-2">
+          <div class="flex flex-col gap-2 border-t border-outline-variant bg-surface-container-low px-3 py-3 sm:grid sm:grid-cols-[minmax(0,1fr)_10.5rem] sm:items-center sm:px-4 sm:py-2">
+            <div class="min-w-0 flex flex-wrap items-center gap-x-4 gap-y-2">
+              <div class="flex min-h-10 w-full items-center justify-between gap-2 rounded-lg bg-surface-container-lowest px-3 sm:w-auto sm:bg-transparent sm:px-0">
                 <span class="text-label-md font-mono-label text-on-surface-variant">Escala:</span>
                 <div id="scale-buttons" class="flex border border-outline-variant rounded overflow-hidden">
                   <button data-scale="1" class="scale-btn px-2 py-1 bg-surface-container-lowest text-[10px] font-bold border-r border-outline-variant">1m</button>
@@ -231,17 +265,17 @@ import Layout from '../layouts/Layout.astro';
               </div>
 
               <!-- Area representada en el canvas  -->
-              <div class="flex items-center gap-2">
+              <div class="flex min-h-10 w-full items-center justify-between gap-2 rounded-lg bg-surface-container-lowest px-3 sm:w-auto sm:bg-transparent sm:px-0">
                 <span class="text-label-md font-mono-label text-on-surface-variant">Área:</span>
                 <span id="area-label-canvas" class="text-label-md font-mono-label text-primary">--</span>
               </div>
             </div>
-            <div id="stat-coord" class="text-label-md font-mono-label text-on-surface-variant">CELDA: [--, --]</div>
+            <div id="stat-coord" class="w-full whitespace-nowrap text-center text-label-md font-mono-label text-on-surface-variant sm:w-[10.5rem] sm:justify-self-end sm:text-right">CELDA: [--, --]</div>
           </div>     
         </div>
 
         <!-- Simulation Stats / Cards -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-4xl">
+        <div class="grid w-full grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-3 xl:gap-6">
           <div class="bg-surface-container-low p-4 rounded-xl border border-outline-variant flex items-center gap-4">
             <div class="w-12 h-12 rounded-lg bg-primary-fixed flex items-center justify-center text-primary">
               <span class="material-symbols-outlined">local_fire_department</span>
@@ -260,7 +294,7 @@ import Layout from '../layouts/Layout.astro';
               <p id="stat-biodiversity" class="text-headline-sm font-headline-sm text-secondary">Baja</p>
             </div>
           </div>
-          <div class="bg-surface-container-low p-4 rounded-xl border border-outline-variant flex items-center gap-4">
+          <div class="flex items-center gap-4 rounded-xl border border-outline-variant bg-surface-container-low p-4 sm:col-span-2 xl:col-span-1">
             <div class="w-12 h-12 rounded-lg bg-tertiary-fixed flex items-center justify-center text-tertiary">
               <span class="material-symbols-outlined">air</span>
             </div>
@@ -269,6 +303,66 @@ import Layout from '../layouts/Layout.astro';
               <p id="stat-wind" class="text-headline-sm font-headline-sm text-on-surface">15 km/h NE</p>
             </div>
           </div>
+        </div>
+          </section>
+
+          <!-- Dynamic simulation outputs -->
+          <aside class="dynamic-results-panel rounded-xl border border-outline-variant bg-surface-container-lowest p-3 shadow-sm sm:p-4 xl:sticky xl:top-0 xl:self-start" aria-labelledby="dynamic-results-title">
+            <div class="mb-3 flex items-center justify-between gap-3 border-b border-outline-variant pb-3">
+              <h2 id="dynamic-results-title" class="text-label-md font-label-md font-bold uppercase tracking-wider text-outline">Monitoreo</h2>
+              <span class="material-symbols-outlined rounded-lg bg-primary-fixed p-2 text-primary" aria-hidden="true">monitoring</span>
+            </div>
+
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-1" aria-live="polite">
+              <article class="dynamic-result-card">
+                <div class="dynamic-result-card__icon bg-primary-fixed text-primary">
+                  <svg class="dynamic-result-card__svg" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M4 19V10M10 19V5M16 19v-7M22 19V8" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    <path d="M3 19h20" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                  </svg>
+                </div>
+                <div class="min-w-0">
+                  <p class="dynamic-result-card__label">Área afectada</p>
+                  <p id="metric-affected-area" class="dynamic-result-card__value text-primary">0 m²</p>
+                  <p id="metric-affected-detail" class="dynamic-result-card__detail">0% del terreno · 0 celdas</p>
+                </div>
+              </article>
+
+              <article class="dynamic-result-card">
+                <div class="dynamic-result-card__icon bg-secondary-fixed text-secondary">
+                  <span class="material-symbols-outlined" aria-hidden="true">nature</span>
+                </div>
+                <div class="min-w-0">
+                  <p class="dynamic-result-card__label">Área no afectada</p>
+                  <p id="metric-unaffected-area" class="dynamic-result-card__value text-secondary">0 m²</p>
+                  <p id="metric-unaffected-detail" class="dynamic-result-card__detail">100% del terreno · 0 celdas</p>
+                </div>
+              </article>
+
+              <article class="dynamic-result-card">
+                <div class="dynamic-result-card__icon bg-error-container text-error">
+                  <span class="material-symbols-outlined" aria-hidden="true">local_fire_department</span>
+                </div>
+                <div class="min-w-0">
+                  <p class="dynamic-result-card__label">Área en llamas</p>
+                  <p id="metric-burning-area" class="dynamic-result-card__value text-error">0 m²</p>
+                  <p id="metric-burning-detail" class="dynamic-result-card__detail">0 celdas activas</p>
+                </div>
+              </article>
+
+
+              <article id="metric-status-card" class="dynamic-result-card">
+                <div id="metric-status-icon" class="dynamic-result-card__icon bg-surface-container-high text-on-surface-variant">
+                  <span class="material-symbols-outlined" aria-hidden="true">radio_button_unchecked</span>
+                </div>
+                <div class="min-w-0">
+                  <p class="dynamic-result-card__label">Estado del incendio</p>
+                  <p id="metric-fire-status" class="dynamic-result-card__value text-on-surface-variant">Sin iniciar</p>
+                  <p id="metric-fire-status-detail" class="dynamic-result-card__detail">Coloca un punto de ignición</p>
+                </div>
+              </article>
+            </div>
+          </aside>
         </div>
       </div>
     </main>
