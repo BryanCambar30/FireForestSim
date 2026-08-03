@@ -223,7 +223,7 @@ document.addEventListener('DOMContentLoaded', () => {
     state.paused = false;
     resetSimulationProgress();
     if (pauseBtn) pauseBtn.textContent = 'PAUSAR';
-    setDeployLabel('Deploy Simulation');
+    setDeployLabel('Iniciar Simulación');
 
     state.gridCols = resolution;
     state.gridRows = resolution;
@@ -427,7 +427,7 @@ document.addEventListener('DOMContentLoaded', () => {
       stopLoop();
       state.running = false;
       state.paused = false;
-      setDeployLabel('Deploy Simulation');
+      setDeployLabel('Iniciar Simulación');
     }
 
     draw();
@@ -819,7 +819,7 @@ document.addEventListener('DOMContentLoaded', () => {
     resetSimulationProgress();
     state.grid = createInitialGrid(state.gridCols, state.gridRows);
     if (pauseBtn) pauseBtn.textContent = 'PAUSAR';
-    setDeployLabel('Deploy Simulation');
+    setDeployLabel('Iniciar Simulación');
     draw();
     updateStats();
   });
