@@ -13,7 +13,7 @@ const links = [
 ];
 ---
 
-<nav class="sticky top-0 z-50 flex w-full max-w-full items-center justify-between gap-2 border-b border-outline-variant bg-primary px-3 py-3 shadow-sm sm:px-margin-page sm:py-4">
+<nav id="navbar" class="sticky top-0 z-50 flex w-full max-w-full items-center justify-between gap-2 border-b border-outline-variant bg-primary px-3 py-3 shadow-sm sm:px-margin-page sm:py-4 transition-transform duration-300">
   <a href="/" class="flex min-w-0 items-center gap-2 sm:gap-3">
     <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-on-primary">
       <span class="material-symbols-outlined text-primary text-[24px]" style="font-variation-settings: 'FILL' 1;">forest</span>
@@ -41,3 +41,23 @@ const links = [
     Iniciar
   </a>
 </nav>
+
+<script>
+  let lastScroll = 0;
+  const navbar = document.getElementById('navbar');
+
+  window.addEventListener('scroll', () => {
+    const currentScroll = window.pageYOffset;
+
+    if (currentScroll > lastScroll) {
+      // Scroll hacia abajo → ocultar
+      navbar.classList.add('-translate-y-full');
+    } else {
+      // Scroll hacia arriba → mostrar
+      navbar.classList.remove('-translate-y-full');
+    }
+
+    lastScroll = currentScroll;
+  });
+</script>
+
