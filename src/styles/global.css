@@ -64,3 +64,108 @@ select:focus-visible {
     scroll-behavior: auto !important;
   }
 }
+
+/* Responsive simulator controls drawer */
+.simulation-controls {
+  transform: translateX(-105%);
+  transition: transform 220ms ease;
+  overscroll-behavior: contain;
+}
+
+.simulation-controls.is-open {
+  transform: translateX(0);
+}
+
+body.simulation-drawer-open {
+  overflow: hidden;
+}
+
+#sim-canvas {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Keep the simulator layout stable while coordinates and scrollbars update. */
+.simulator-main {
+  scrollbar-gutter: stable;
+}
+
+#canvas-stage {
+  min-width: 0;
+  contain: layout paint;
+}
+
+#stat-coord {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Compact dynamic-result cards used beside the simulator on desktop. */
+.dynamic-results-panel {
+  min-width: 0;
+}
+
+.dynamic-result-card {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: 0.75rem;
+  border: 1px solid #e3bfb2;
+  border-radius: 0.5rem;
+  background: #f2f4f5;
+}
+
+.dynamic-result-card__icon {
+  display: flex;
+  width: 2.5rem;
+  height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5rem;
+}
+
+.dynamic-result-card__icon .material-symbols-outlined {
+  font-size: 1.25rem;
+}
+
+.dynamic-result-card__svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: 0 0 auto;
+}
+
+.dynamic-result-card__label {
+  overflow: hidden;
+  color: #5a4138;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1rem;
+  letter-spacing: 0.04em;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.dynamic-result-card__value {
+  overflow-wrap: anywhere;
+  font-family: Inter, sans-serif;
+  font-size: 1.1rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  line-height: 1.45rem;
+}
+
+.dynamic-result-card__detail {
+  margin-top: 0.1rem;
+  color: #5a4138;
+  font-size: 0.68rem;
+  line-height: 0.95rem;
+}
+
+@media (min-width: 1024px) {
+  .simulation-controls {
+    transform: none !important;
+  }
+}
