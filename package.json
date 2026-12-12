@@ -1,17 +1,19 @@
 {
   "name": "fireforestsim",
   "type": "module",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "test": "node tests/engine.test.mjs && node tests/wind.test.mjs && node tests/fireBehavior.test.mjs && node tests/urban.test.mjs && node tests/geo.test.mjs && node tests/landcover.test.mjs && node tests/osm.test.mjs && node tests/zoneCopy.test.mjs && node tests/realData.test.mjs && node tests/actionPlan.test.mjs && node tests/integration.test.mjs"
   },
   "dependencies": {
     "astro": "^4.16.0",
     "@astrojs/tailwind": "^5.1.2",
-    "tailwindcss": "^3.4.13"
+    "tailwindcss": "^3.4.13",
+    "leaflet": "^1.9.4"
   }
 }

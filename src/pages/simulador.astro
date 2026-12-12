@@ -23,7 +23,7 @@ import Layout from '../layouts/Layout.astro';
       <div class="mb-6 flex items-start justify-between gap-4">
         <div>
           <h2 class="text-headline-sm font-headline-sm font-black text-primary">Controles de simulación</h2>
-          <p class="text-body-sm font-body-sm text-on-surface-variant">V1.2 Institutional</p>
+          <p class="text-body-sm font-body-sm text-on-surface-variant">V2.0 Institutional</p>
         </div>
         <button
           id="btn-close-controls"
@@ -72,7 +72,7 @@ import Layout from '../layouts/Layout.astro';
 
           <div class="space-y-2">
             <div class="flex justify-between">
-              <label class="text-body-sm font-body-sm" for="wind-speed">Velocidad del viento (km/h)</label>
+              <label class="text-body-sm font-body-sm" for="wind-speed">Velocidad media del viento (km/h)</label>
               <span id="wind-speed-value" class="text-mono-label font-mono-label text-primary">15 km/h</span>
             </div>
             <input
@@ -86,7 +86,7 @@ import Layout from '../layouts/Layout.astro';
           </div>
 
           <div class="space-y-2">
-            <label class="text-body-sm font-body-sm" for="wind-direction">Dirección del viento</label>
+            <label class="text-body-sm font-body-sm" for="wind-direction">Dirección media del viento (hacia dónde sopla)</label>
             <select
               id="wind-direction"
               class="w-full bg-surface-container-lowest border border-outline rounded-lg px-3 py-2 text-body-sm focus:ring-2 focus:ring-primary focus:border-transparent outline-none"
@@ -100,6 +100,25 @@ import Layout from '../layouts/Layout.astro';
               <option value="O">Oeste (O)</option>
               <option value="NO">Noroeste (NO)</option>
             </select>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex justify-between">
+              <label class="text-body-sm font-body-sm" for="wind-variability">Variabilidad del viento</label>
+              <span id="wind-variability-value" class="text-mono-label font-mono-label text-primary">60%</span>
+            </div>
+            <input
+              id="wind-variability"
+              type="range"
+              min="0"
+              max="100"
+              step="5"
+              value="60"
+              class="w-full h-1 bg-surface-container-highest rounded-lg appearance-none cursor-pointer accent-primary"
+            />
+            <p id="wind-range-hint" class="text-label-md leading-relaxed text-on-surface-variant">
+              Oscilará entre ~9 y ~21 km/h y ±30° en dirección (≈90 % del tiempo).
+            </p>
           </div>
 
           <!-- Icono con tooltip -->
@@ -116,18 +135,74 @@ import Layout from '../layouts/Layout.astro';
         <!-- Vegetación -->
         <div class="space-y-4">
           <h3 class="text-label-md font-label-md uppercase tracking-wider text-outline">Vegetación a pintar</h3>
-          <div id="veg-buttons" class="grid grid-cols-2 gap-2">
-            <button data-veg="seca" class="veg-btn p-2 border border-outline rounded-lg text-body-sm hover:bg-secondary-container transition-colors flex items-center gap-2">
-              <span class="w-3 h-3 rounded-full bg-yellow-600"></span> Seca
-            </button>
-            <button data-veg="viva" class="veg-btn p-2 border border-outline rounded-lg text-body-sm hover:bg-secondary-container transition-colors flex items-center gap-2 bg-secondary-container font-bold">
-              <span class="w-3 h-3 rounded-full bg-green-600"></span> Viva
-            </button>
-            <button data-veg="muerta" class="veg-btn p-2 border border-outline rounded-lg text-body-sm hover:bg-secondary-container transition-colors flex items-center gap-2">
-              <span class="w-3 h-3 rounded-full bg-stone-600"></span> Muerta
-            </button>
-            <button data-veg="humeda" class="veg-btn p-2 border border-outline rounded-lg text-body-sm hover:bg-secondary-container transition-colors flex items-center gap-2">
-              <span class="w-3 h-3 rounded-full bg-green-900"></span> Húmeda
+          <div id="veg-buttons" class="space-y-3">
+            <div>
+              <p class="mb-1 text-label-md font-label-md text-on-surface-variant">Estado del combustible</p>
+              <div class="grid grid-cols-2 gap-2">
+              <button data-veg="seca" class="veg-btn p-2 border border-outline rounded-lg text-body-sm hover:bg-secondary-container transition-colors flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-yellow-600"></span> Seca
+              </button>
+              <button data-veg="viva" class="veg-btn p-2 border border-outline rounded-lg text-body-sm hover:bg-secondary-container transition-colors flex items-center gap-2 bg-secondary-container font-bold">
+                <span class="w-3 h-3 rounded-full bg-green-600"></span> Viva
+              </button>
+              <button data-veg="muerta" class="veg-btn p-2 border border-outline rounded-lg text-body-sm hover:bg-secondary-container transition-colors flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-stone-600"></span> Muerta
+              </button>
+              <button data-veg="humeda" class="veg-btn p-2 border border-outline rounded-lg text-body-sm hover:bg-secondary-container transition-colors flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-green-900"></span> Húmeda
+              </button>
+              </div>
+            </div>
+            <div>
+              <p class="mb-1 text-label-md font-label-md text-on-surface-variant">Tipo de vegetación</p>
+              <div class="grid grid-cols-2 gap-2">
+              <button data-veg="pastizal" class="veg-btn p-2 border border-outline rounded-lg text-body-sm hover:bg-secondary-container transition-colors flex items-center gap-2">
+                <span class="h-3 w-3 shrink-0 rounded-full" style="background:#c8cf5a"></span> Pastizal
+              </button>
+              <button data-veg="matorral" class="veg-btn p-2 border border-outline rounded-lg text-body-sm hover:bg-secondary-container transition-colors flex items-center gap-2">
+                <span class="h-3 w-3 shrink-0 rounded-full" style="background:#8a9a4b"></span> Matorral
+              </button>
+              <button data-veg="pino" class="veg-btn p-2 border border-outline rounded-lg text-body-sm hover:bg-secondary-container transition-colors flex items-center gap-2">
+                <span class="h-3 w-3 shrink-0 rounded-full" style="background:#1f5a45"></span> Bosque de pino
+              </button>
+              <button data-veg="latifoliado" class="veg-btn p-2 border border-outline rounded-lg text-body-sm hover:bg-secondary-container transition-colors flex items-center gap-2">
+                <span class="h-3 w-3 shrink-0 rounded-full" style="background:#4c9a52"></span> Latifoliado
+              </button>
+              <button data-veg="cultivo" class="veg-btn p-2 border border-outline rounded-lg text-body-sm hover:bg-secondary-container transition-colors flex items-center gap-2">
+                <span class="h-3 w-3 shrink-0 rounded-full" style="background:#9bb060"></span> Cultivo
+              </button>
+              </div>
+            </div>
+            <div>
+              <p class="mb-1 text-label-md font-label-md text-on-surface-variant">Zona urbana y no inflamables</p>
+              <div class="grid grid-cols-2 gap-2">
+              <button data-veg="casa" class="veg-btn p-2 border border-outline rounded-lg text-body-sm hover:bg-secondary-container transition-colors flex items-center gap-2">
+                <span class="h-3 w-3 shrink-0 rounded-full" style="background:#b08968"></span> Vivienda
+              </button>
+              <button data-veg="edificio" class="veg-btn p-2 border border-outline rounded-lg text-body-sm hover:bg-secondary-container transition-colors flex items-center gap-2">
+                <span class="h-3 w-3 shrink-0 rounded-full" style="background:#7d8590"></span> Edificio
+              </button>
+              <button data-veg="calle" class="veg-btn p-2 border border-outline rounded-lg text-body-sm hover:bg-secondary-container transition-colors flex items-center gap-2">
+                <span class="h-3 w-3 shrink-0 rounded-full" style="background:#4b5563"></span> Calle
+              </button>
+              <button data-veg="agua" class="veg-btn p-2 border border-outline rounded-lg text-body-sm hover:bg-secondary-container transition-colors flex items-center gap-2">
+                <span class="h-3 w-3 shrink-0 rounded-full" style="background:#3b82c4"></span> Agua
+              </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2 rounded-lg border border-outline-variant bg-surface-container-lowest p-3">
+            <label class="flex cursor-pointer items-start gap-3">
+              <input id="urban-mode" type="checkbox" class="mt-1 h-4 w-4 accent-primary" />
+              <span>
+                <span class="block text-body-sm font-bold text-on-surface">Modo urbano</span>
+                <span class="block text-label-md text-on-surface-variant">Propagación entre edificios: radiación a través de calles y pavesas.</span>
+              </span>
+            </label>
+            <p id="urban-hint" class="text-label-md leading-relaxed text-on-surface-variant">Desactivado.</p>
+            <button id="btn-generate-city" type="button" class="flex min-h-10 w-full items-center justify-center gap-2 rounded-lg border border-outline px-3 py-2 text-body-sm font-bold text-on-surface-variant transition-colors hover:bg-surface-container-high">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">location_city</span>Generar ciudad
             </button>
           </div>
           <p class="text-label-md text-on-surface-variant">Selecciona un tipo y usa la herramienta "Plantar" sobre la cuadrícula.</p>
@@ -232,6 +307,14 @@ import Layout from '../layouts/Layout.astro';
                     <span class="material-symbols-outlined text-[18px]">terrain</span>
                     Relieve
                   </button>
+                  <button data-mode="break" class="mode-btn flex min-h-10 items-center justify-center gap-1 rounded-lg px-2 text-label-md font-label-md text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-primary sm:justify-start" title="Cortafuego: elimina el combustible de las celdas">
+                    <span class="material-symbols-outlined text-[18px]">fence</span>
+                    Cortafuego
+                  </button>
+                  <button data-mode="extinguish" class="mode-btn flex min-h-10 items-center justify-center gap-1 rounded-lg px-2 text-label-md font-label-md text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-primary sm:justify-start" title="Apagar: extingue celdas en llamas">
+                    <span class="material-symbols-outlined text-[18px]">water_drop</span>
+                    Apagar
+                  </button>
                   <div id="terrain-direction-buttons" class="col-span-3 hidden items-center justify-center gap-2 rounded-lg border border-outline-variant p-1 sm:ml-1 sm:border-y-0 sm:border-r-0 sm:pl-3">
                     <button data-terrain-dir="up" class="terrain-dir-btn bg-primary text-on-primary w-7 h-7 rounded flex items-center justify-center" title="Elevar terreno">
                       <span class="material-symbols-outlined text-[16px]">arrow_upward</span>
@@ -313,9 +396,165 @@ import Layout from '../layouts/Layout.astro';
               <div>
                 <p class="text-label-md font-label-md text-on-surface-variant">Viento Actual</p>
                 <p id="stat-wind" class="text-headline-sm font-headline-sm text-on-surface">15 km/h NE</p>
+                <p id="stat-wind-detail" class="text-label-md font-label-md text-on-surface-variant">Media 15 km/h NE · variabilidad 60 %</p>
               </div>
             </div>
           </div>
+
+          <!-- V2: Mapa y datos reales -->
+          <details id="real-data-panel" class="group rounded-xl border border-outline-variant bg-surface-container-lowest shadow-sm">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-3 p-4">
+              <span class="flex items-center gap-3">
+                <span class="material-symbols-outlined rounded-lg bg-primary-fixed p-2 text-primary" aria-hidden="true">public</span>
+                <span>
+                  <span class="block font-bold text-on-surface">Mapa y datos reales</span>
+                  <span class="block text-body-sm text-on-surface-variant">Imagen satelital, clima, pronóstico y relieve del lugar</span>
+                </span>
+              </span>
+              <span class="material-symbols-outlined text-on-surface-variant transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="space-y-4 border-t border-outline-variant p-4">
+              <div class="flex flex-col gap-2 sm:flex-row">
+                <input
+                  id="place-input"
+                  type="search"
+                  placeholder="Buscar un lugar (ciudad, parque, volcán…)"
+                  aria-label="Buscar un lugar"
+                  class="min-w-0 flex-1 rounded-lg border border-outline bg-surface-container-lowest px-3 py-2 text-body-sm outline-none focus:border-transparent focus:ring-2 focus:ring-primary"
+                />
+                <button id="btn-place-search" type="button" class="flex min-h-10 items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2 text-body-sm font-bold text-on-primary transition-all hover:shadow-lg active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:shadow-none">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">search</span>Buscar
+                </button>
+                <button id="btn-use-location" type="button" class="flex min-h-10 items-center justify-center gap-2 rounded-lg border border-outline px-4 py-2 text-body-sm font-bold text-on-surface-variant transition-colors hover:bg-surface-container-high disabled:cursor-not-allowed disabled:opacity-50">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">my_location</span>Mi ubicación
+                </button>
+              </div>
+
+              <div id="real-map" class="isolate h-72 w-full overflow-hidden rounded-lg border border-outline-variant bg-surface-container-high sm:h-96" role="application" aria-label="Mapa satelital del área simulada"></div>
+              <p id="geo-label" class="text-label-md font-mono-label text-on-surface-variant">Centro: sin elegir (haz clic en el mapa)</p>
+
+              <div class="flex flex-wrap gap-2">
+                <button id="btn-import-weather" type="button" class="flex min-h-10 items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2 text-body-sm font-bold text-on-primary transition-all hover:shadow-lg active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:shadow-none">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">cloud_download</span>Cargar clima real
+                </button>
+                <button id="btn-import-relief" type="button" class="flex min-h-10 items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2 text-body-sm font-bold text-on-primary transition-all hover:shadow-lg active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:shadow-none">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">terrain</span>Importar relieve real
+                </button>
+                <button id="btn-random-relief" type="button" class="flex min-h-10 items-center justify-center gap-2 rounded-lg border border-outline px-4 py-2 text-body-sm font-bold text-on-surface-variant transition-colors hover:bg-surface-container-high disabled:cursor-not-allowed disabled:opacity-50">Relieve aleatorio</button>
+              </div>
+
+              <div class="space-y-3 rounded-lg border border-outline-variant bg-surface-container-low p-3">
+                <div>
+                  <h3 class="text-label-md font-label-md font-bold uppercase tracking-wider text-outline">Copiar la zona al simulador</h3>
+                  <p class="mt-1 text-body-sm leading-relaxed text-on-surface-variant">
+                    Reproduce en la cuadrícula lo que hay en el mapa: el relieve, el tipo de vegetación (bosque, matorral,
+                    pastizal, cultivo, sin vegetación), si la vegetación se ve seca o muerta, y las viviendas, edificios,
+                    calles y agua. Usa el área del rectángulo naranja, así que primero elige el centro y la escala.
+                  </p>
+                </div>
+                <div class="grid gap-3 sm:grid-cols-2">
+                  <div class="space-y-1">
+                    <label class="text-body-sm font-body-sm" for="zone-forest">Bosque predominante</label>
+                    <select id="zone-forest" class="w-full rounded-lg border border-outline bg-surface-container-lowest px-3 py-2 text-body-sm outline-none focus:border-transparent focus:ring-2 focus:ring-primary">
+                      <option value="pino" selected>Pino</option>
+                      <option value="latifoliado">Latifoliado</option>
+                      <option value="mixto">Mixto (parches de ambos)</option>
+                    </select>
+                    <p class="text-label-md leading-relaxed text-on-surface-variant">Los mapas no distinguen especies: lo eliges tú.</p>
+                  </div>
+                  <div class="space-y-2">
+                    <label class="flex cursor-pointer items-start gap-2 text-body-sm">
+                      <input id="zone-dry" type="checkbox" checked class="mt-1 h-4 w-4 accent-primary" />
+                      <span>Detectar vegetación seca o muerta por el color de la imagen satelital</span>
+                    </label>
+                    <label class="flex cursor-pointer items-start gap-2 text-body-sm">
+                      <input id="zone-osm" type="checkbox" checked class="mt-1 h-4 w-4 accent-primary" />
+                      <span>Incluir edificios, calles y agua de OpenStreetMap<br /><span class="text-label-md text-on-surface-variant">Solo con celdas de 10 m o menos y áreas de hasta 3 km.</span></span>
+                    </label>
+                  </div>
+                </div>
+                <details class="rounded-lg border border-outline-variant p-3">
+                  <summary class="cursor-pointer text-body-sm font-bold text-on-surface-variant">Avanzado: servidor intermedio (proxy)</summary>
+                  <div class="mt-3 space-y-1">
+                    <label class="text-body-sm font-body-sm" for="zone-proxy">URL de tu proxy</label>
+                    <input id="zone-proxy" type="url" placeholder="https://tu-proxy.workers.dev" class="w-full rounded-lg border border-outline bg-surface-container-lowest px-3 py-2 text-body-sm outline-none focus:border-transparent focus:ring-2 focus:ring-primary" />
+                    <p class="text-label-md leading-relaxed text-on-surface-variant">
+                      Si el navegador bloquea alguno de los servicios (CORS), despliega <code>proxy/mapdata-proxy.worker.js</code>
+                      y pega aquí su URL.
+                    </p>
+                  </div>
+                </details>
+                <button id="btn-copy-zone" type="button" class="flex min-h-10 items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2 text-body-sm font-bold text-on-primary transition-all hover:shadow-lg active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:shadow-none">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">content_copy</span>Copiar zona del mapa (relieve + vegetación)
+                </button>
+              </div>
+
+              <p id="real-status" class="text-body-sm leading-relaxed text-on-surface-variant">
+                El rectángulo naranja es el área que representa la cuadrícula: cambia con la escala y la resolución.
+                Elige el centro y carga el clima (humedad, temperatura, viento y pronóstico) o el relieve del lugar.
+                Con "Copiar zona del mapa" también se copia la vegetación; después puedes retocarla con "Plantar".
+              </p>
+            </div>
+          </details>
+
+          <!-- V2: Plan de acción para brigadas -->
+          <section class="rounded-xl border border-outline-variant bg-surface-container-lowest p-4 shadow-sm sm:p-5" aria-labelledby="plan-title">
+            <div class="mb-4 flex items-start justify-between gap-3 border-b border-outline-variant pb-4">
+              <div>
+                <h2 id="plan-title" class="text-label-md font-label-md font-bold uppercase tracking-wider text-outline">Plan de acción para brigadas</h2>
+                <p class="mt-1 text-body-sm text-on-surface-variant">Dónde y cuándo empezar a combatir el incendio, y cuánto tiempo gana un cortafuego.</p>
+              </div>
+              <span class="material-symbols-outlined rounded-lg bg-primary-fixed p-2 text-primary" aria-hidden="true">fire_truck</span>
+            </div>
+
+            <div class="grid gap-4 lg:grid-cols-[minmax(0,16rem)_minmax(0,1fr)]">
+              <div class="space-y-4">
+                <div class="space-y-2">
+                  <div class="flex justify-between gap-2">
+                    <label class="text-body-sm font-body-sm" for="plan-response">Tiempo para tener listo el cortafuego</label>
+                    <span id="plan-response-value" class="text-mono-label font-mono-label text-primary">45 min</span>
+                  </div>
+                  <input
+                    id="plan-response"
+                    type="range"
+                    min="10"
+                    max="180"
+                    step="5"
+                    value="45"
+                    class="h-1 w-full cursor-pointer appearance-none rounded-lg bg-surface-container-highest accent-primary"
+                  />
+                </div>
+                <div class="flex flex-col gap-2">
+                  <button id="btn-plan-generate" type="button" class="flex min-h-10 items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2 text-body-sm font-bold text-on-primary transition-all hover:shadow-lg active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:shadow-none">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">route</span>Generar plan
+                  </button>
+                  <button id="btn-plan-apply" type="button" class="flex min-h-10 items-center justify-center gap-2 rounded-lg border border-outline px-4 py-2 text-body-sm font-bold text-on-surface-variant transition-colors hover:bg-surface-container-high disabled:cursor-not-allowed disabled:opacity-50" disabled>
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">fence</span>Aplicar cortafuego sugerido
+                  </button>
+                  <button id="btn-plan-evaluate" type="button" class="flex min-h-10 items-center justify-center gap-2 rounded-lg border border-outline px-4 py-2 text-body-sm font-bold text-on-surface-variant transition-colors hover:bg-surface-container-high disabled:cursor-not-allowed disabled:opacity-50" disabled>
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">casino</span>Evaluar con Monte Carlo
+                  </button>
+                  <button id="btn-plan-clear" type="button" class="flex min-h-10 items-center justify-center gap-2 rounded-lg border border-outline px-4 py-2 text-body-sm font-bold text-on-surface-variant transition-colors hover:bg-surface-container-high disabled:cursor-not-allowed disabled:opacity-50" disabled>Limpiar plan</button>
+                </div>
+                <p class="text-label-md leading-relaxed text-on-surface-variant">
+                  En el canvas: franja azul = cortafuego sugerido · puntos azules = ruta de ataque por los flancos ·
+                  círculo = punto de anclaje en el talón del incendio.
+                </p>
+              </div>
+
+              <div class="min-w-0 space-y-4">
+                <div id="plan-output" class="space-y-3" aria-live="polite"></div>
+                <div id="plan-outlook" class="hidden rounded-lg border border-outline-variant bg-surface-container-low p-3"></div>
+                <p id="plan-eval" class="whitespace-pre-line text-body-sm leading-relaxed text-on-surface" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <p class="mt-4 rounded-lg bg-surface-container-low p-3 text-label-md leading-relaxed text-on-surface-variant">
+              Propuesta educativa basada en principios generales del combate de incendios forestales (anclaje en el
+              talón, ataque por los flancos, cortafuegos y longitud de llama). No sustituye el criterio de bomberos ni
+              de la autoridad forestal: valídala con ellos antes de usarla como guía operativa.
+            </p>
+          </section>
         </section>
 
           <!-- Dynamic simulation outputs -->
@@ -373,6 +612,17 @@ import Layout from '../layouts/Layout.astro';
                   <p id="metric-fire-status-detail" class="dynamic-result-card__detail">Coloca un punto de ignición</p>
                 </div>
               </article>
+
+              <article class="dynamic-result-card">
+                <div class="dynamic-result-card__icon bg-tertiary-fixed text-tertiary">
+                  <span class="material-symbols-outlined" aria-hidden="true">schedule</span>
+                </div>
+                <div class="min-w-0">
+                  <p id="metric-time-label" class="dynamic-result-card__label">Tiempo real estimado</p>
+                  <p id="metric-time-value" class="dynamic-result-card__value text-on-surface">--</p>
+                  <p id="metric-time-detail" class="dynamic-result-card__detail">Equivalencia de la simulación en tiempo real</p>
+                </div>
+              </article>
             </div>
           </aside>
         </div>
@@ -380,5 +630,7 @@ import Layout from '../layouts/Layout.astro';
     </main>
   </div>
 
-  <script src="../scripts/simulation.js"></script>
+  <script>
+    import '../scripts/simulation.js';
+  </script>
 </Layout>
